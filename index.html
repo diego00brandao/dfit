@@ -253,6 +253,8 @@ PHASES[2]={nome:'Redox',dias:30,carb:40,redMeat:{max:2,g:200},
     {id:'b_ext',n:'Cadeira extensora',series:3,reps:'12–15',dica:'Estenda as pernas sem dar tranco e desça devagar.'},
     {id:'b_flex',n:'Mesa flexora',series:3,reps:'12–15',dica:'Quadril colado no banco, flexione os joelhos com controle.'},
     {id:'b_pelvica',n:'Elevação pélvica na máquina',series:3,reps:'12–15',dica:'Suba o quadril contraindo os glúteos, segure 1 s em cima. Pescoço relaxado.'},
+    {id:'b_bulg',n:'Agachamento búlgaro',series:3,reps:'10–12 cada perna',dica:'Pé de trás apoiado no banco, desça o joelho de trás em direção ao chão, tronco levemente à frente para pegar mais glúteo.'},
+    {id:'b_abdut',n:'Cadeira abdutora',series:3,reps:'15',dica:'Abra as pernas contra a resistência, segure 1 s aberto e volte devagar. Tronco levemente inclinado à frente para focar no glúteo.'},
     {id:'b_pant',n:'Panturrilha',series:3,reps:'12–15',dica:'Suba na ponta dos pés, segure 1 s e desça alongando.'},
     {id:'b_abd',n:'Abdominal na máquina',series:3,reps:'15',dica:'Carga leve, enrole o tronco contraindo o abdômen. Sem puxar com os braços.'}]}
   }},
@@ -504,7 +506,7 @@ function rMais(){
  <div class="card"><h3>Backup</h3><div class="muted">Último backup: ${S.lastBackup?brD(S.lastBackup):'nunca'}</div>
  <div class="row" style="margin-top:10px"><button class="btn p" onclick="exp()">Exportar JSON</button><button class="btn" onclick="$('#imp').click()">Importar</button><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="imp(this.files[0])"></div>
  <button class="btn sm d" style="margin-top:12px" onclick="if(confirm('Apagar TODOS os dados?')&&confirm('Tem certeza? Não dá para desfazer.')){S=def();save();render()}">Apagar tudo</button></div>
- <div class="muted" style="text-align:center;margin:8px 0">D.fit v7.3</div>`;
+ <div class="muted" style="text-align:center;margin:8px 0">D.fit v7.4</div>`;
 }
 function setPhase(n){if(n===1&&!S.starts[1]){const v=prompt('Data de início da Fase 1 (AAAA-MM-DD):',dk());if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('Defina a data de início');return}S.starts[1]=v}S.phase=n;save();render()}
 function askNotif(){try{if(!('Notification' in window)){toast('Notificações não suportadas aqui');return}Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações permitidas':'Permissão negada'))}catch(e){toast('Não foi possível')}}
