@@ -173,6 +173,7 @@ nav svg{width:19px;height:19px}
 nav button[aria-current="true"]{color:var(--tx)}
 nav button[aria-current="true"] .ico{background:var(--ac-soft);color:var(--ac)}
 .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fthumb{position:relative}.fthumb img,.fimg{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;margin-top:6px;background:var(--surf2)}.fthumb .muted{font-size:11px;margin-top:3px}.fthumb .btn{position:absolute;top:10px;right:4px;min-height:26px;padding:0 7px;background:var(--surf)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--line2);font-size:13px;font-weight:600;color:var(--tx2);background:var(--surf)}.chip.on{background:var(--ok-soft);border-color:transparent;color:var(--ok)}details.food{margin-top:6px;border-top:1px solid var(--line);padding-top:10px}details.food summary{font-size:13.5px;color:var(--ac);font-weight:600}details.food summary b{color:var(--tx)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -233,11 +234,10 @@ const PHASES={
 PHASES[2]={nome:'Redox',dias:30,carb:40,redMeat:{max:2,g:200},
  meals:[
   {n:'Regra do dia',items:[{id:'r_acucar',n:'Açúcar zero (só adoçante)'}]},
-  {n:'Desjejum',items:[{id:'d_term',s:'bestterm'},{id:'d_poli',s:'polivit'},{id:'d_ovos',n:'Ovos'}]},
-  {n:'Café da manhã',items:[{id:'c_queijo',n:'Queijo'},{id:'c_cafe',n:'1 xícara de café ou Best Coffee'},{id:'c_mck',s:'bestmck'}]},
-  {n:'Almoço',items:[{id:'a_cmp',s:'calmagpot'},{id:'a_prot',n:'Porção de proteína livre'},{id:'a_verd',n:'Verduras, legumes e saladas livres'},{id:'a_arroz',n:'Arroz e feijão: até 2 colheres de arroz + 1 concha pequena de feijão'},{id:'a_emag',s:'bestemag'},{id:'a_inib',s:'bestinib'},{id:'a_lax',s:'bestlax'},{id:'a_omega',s:'omega'}]},
-  {n:'Lanche da tarde',items:[{id:'l_ovo',n:'2 ovos cozidos'},{id:'l_whey',s:'whey',whey:true},{id:'l_crea',s:'creatina'},{id:'l_pre',s:'prebio'}]},
-  {n:'Jantar',items:[{id:'j_prot',n:'Porção de proteína livre (ou 1 copo de whey)'},{id:'j_verd',n:'Verduras e saladas autorizadas'},{id:'j_semarroz',n:'Sem arroz e sem feijão'},{id:'j_emag',s:'bestemag'},{id:'j_inib',s:'bestinib'},{id:'j_lax',s:'bestlax'},{id:'j_omega',s:'omega'}]}
+  {n:'Café da manhã',items:[{id:'d_term',s:'bestterm'},{id:'d_poli',s:'polivit'},{id:'d_ovos',n:'Ovos'},{id:'c_queijo',n:'Queijo'},{id:'c_cafe',n:'1 xícara de café com adoçante'},{id:'c_mck',s:'bestmck'}]},
+  {n:'Almoço',food:{k:'alm',p:'a_prot',v:'a_verd'},items:[{id:'a_cmp',s:'calmagpot'},{id:'a_prot',n:'Porção de proteína livre'},{id:'a_verd',n:'Verduras, legumes e saladas livres'},{id:'a_arroz',n:'Arroz e feijão: até 2 colheres de arroz + 1 concha pequena de feijão'},{id:'a_emag',s:'bestemag'},{id:'a_inib',s:'bestinib'},{id:'a_lax',s:'bestlax'},{id:'a_omega',s:'omega'}]},
+  {n:'Lanche da tarde',food:{k:'lan',p:'l_ovo'},items:[{id:'l_ovo',n:'2 ovos cozidos'},{id:'l_whey',s:'whey',whey:true},{id:'l_crea',s:'creatina'},{id:'l_pre',s:'prebio'}]},
+  {n:'Jantar',food:{k:'jan',p:'j_prot',v:'j_verd'},items:[{id:'j_prot',n:'Porção de proteína livre (ou 1 copo de whey)'},{id:'j_verd',n:'Verduras e saladas autorizadas'},{id:'j_semarroz',n:'Sem arroz e sem feijão'},{id:'j_emag',s:'bestemag'},{id:'j_inib',s:'bestinib'},{id:'j_lax',s:'bestlax'},{id:'j_omega',s:'omega'}]}
  ],
  treino:{walk:[20,30],walkName:'Esteira leve',dias:[2,4,5,6],byDay:{2:'A',4:'B',5:'A',6:'B'},cross:[1,3],
   regra:'Semana: CrossFit seg e qua · Musculação ter, qui, sex e sáb · Domingo livre (caminhada, outro treino ou reposição de dia perdido). Musculação: 3 séries de 12–15, 60 s de descanso, carga moderada. Depois, 20–30 min de esteira leve.',
@@ -280,7 +280,7 @@ function def(){return{v2:1,v3:1,v4:1,v5:1,v6:1,phase:1,starts:{1:'2026-11-08',2:
  supps:Object.fromEntries(Object.entries(SUPPS).map(([k,v])=>[k,v.on])),
  days:{},evo:[{...EVO0}],perfil:{altura:'178',pesoIni:'97.7',meta:'90'},favs:[],fired:{},walkRun:{t0:null,acc:0},lastBackup:'',
  rem:REM0()}}
-function REM0(){return [{h:'06:50',t:'Levantar',on:true},{h:'08:30',t:'Café: ovos, queijo + Polivitamínico',on:true},{h:'10:00',t:'Beber água',on:true},{h:'12:45',t:'Antes do almoço: Cálcio/Magnésio/Potássio',on:true},{h:'13:00',t:'Almoço + Ômega 3',on:true},{h:'15:00',t:'Beber água',on:true},{h:'17:00',t:'Lanche: 2 ovos cozidos + shake (whey, creatina, prebiótico)',on:true},{h:'20:30',t:'Jantar + Ômega 3',on:true},{h:'22:30',t:'Hora de dormir',on:true}]}
+function REM0(){return [{h:'06:50',t:'Levantar',on:true},{h:'08:30',t:'Café: polivitamínico, ovos, queijo e café',on:true},{h:'10:00',t:'Beber água',on:true},{h:'12:45',t:'Antes do almoço: Cálcio/Magnésio/Potássio',on:true},{h:'13:00',t:'Almoço + Ômega 3',on:true},{h:'15:00',t:'Beber água',on:true},{h:'17:00',t:'Lanche: 2 ovos cozidos + shake (whey, creatina, prebiótico)',on:true},{h:'20:30',t:'Jantar + Ômega 3',on:true},{h:'22:30',t:'Hora de dormir',on:true}]}
 function migrate(s){const d=def();if(!s.v2){s.phase=0;s.starts={0:'2026-10-27',1:''};delete s.start;s.v2=1}if(!s.v3){s.liberado=true;s.academia='2026-11-16';s.v3=1}if(!s.v4){s.phase=1;s.starts=Object.assign({},s.starts||{},{1:'2026-11-08'});s.evo=s.evo||[];if(!s.evo.some(e=>e.d===EVO0.d))s.evo.push({...EVO0});s.perfil=s.perfil||{};if(!s.perfil.altura)s.perfil.altura='178';if(!s.perfil.pesoIni)s.perfil.pesoIni='97.7';if(!s.perfil.meta)s.perfil.meta='90';s.rem=REM0();if(s.supps){delete s.supps.ferritin;delete s.supps.minox}s.v4=1}if(!s.v5){s.starts=Object.assign({},s.starts||{},{2:'2026-11-16'});s.tirz={start:'2026-11-27',dose:'2,5 mg',dow:5,log:{}};s.rem=REM0();s.v5=1}if(!s.v6){s.starts=Object.assign({},s.starts||{},{2:'2026-11-15'});s.v6=1}return Object.assign(d,s,{supps:Object.assign(d.supps,s.supps||{}),starts:Object.assign(d.starts,s.starts||{}),tirz:Object.assign(d.tirz,s.tirz||{})})}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return migrate(s)}catch(e){}return def()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -343,7 +343,7 @@ function rHoje(){
    let ex=i.s?'<span class="tag s">supl.</span>':'';
    if(i.whey)ex=`<div class="pill" onclick="event.stopPropagation()"><button class="${d.whey===1?'on':''}" onclick="setWhey(1)">1 dos.</button><button class="${d.whey===2?'on':''}" onclick="setWhey(2)">2 dos.</button></div>`;
    return `<div class="item ${on?'done':''}" onclick="tg('${i.id}',${!!i.whey})"><div class="chk ${on?'on':''}"></div><div class="lb">${esc(label(i))}${i.whey&&d.whey&&p.carb?` <span class="muted">· ${d.whey*WHEY_CARB} g carbo</span>`:''}${i.carb&&p.carb?` <span class="muted">· ~${i.carb} g carbo</span>`:''}</div>${ex}</div>`}).join('');
-  meals+=`<div class="card"><h3>${m.n}<span class="muted">${md}/${its.length}</span></h3>${rows}</div>`});
+  meals+=`<div class="card"><h3>${m.n}<span class="muted">${md}/${its.length}</span></h3>${rows}${m.food?foodBox(m.food):''}</div>`});
  const c=carbTotal(d);
  let h='';
  if(S.phase===0){const r=diff(sel,S.retorno);
@@ -375,6 +375,16 @@ function tirzCard(){const t=S.tirz;if(!t||!t.start)return '';
  <div class="muted" style="margin-top:8px">Enjoo forte, vômito persistente ou dor abdominal intensa: procure um médico.</div></div>`}
 function tirzTg(sug){const t=S.tirz;if(t.log[sel])delete t.log[sel];else t.log[sel]={site:sug};save();render()}
 function tirzSite(v){S.tirz.log[sel]={site:v};save();render()}
+const PROTS=['Frango','Carne vermelha','Porco','Peru','Cordeiro','Peixe','Frutos do mar','Ovo','Queijo','Embutidos'];
+const VERDS=['Abobrinha','Acelga','Agrião','Aipo','Alface','Almeirão','Azeitona','Berinjela','Brócolis','Cebola','Cebolinha','Champignon','Chicória','Chuchu','Couve','Couve-flor','Endívia','Escarola','Espinafre','Maxixe','Nabo','Pepino','Pimentão','Quiabo','Rabanete','Rúcula','Salsão','Tomate'];
+const openFood=new Set();
+function foodBox(f){const d=D();d.food=d.food||{};const x=d.food[f.k]||{p:[],v:[]};const sel=[...(x.p||[]),...(x.v||[])];
+ const chips=(arr,t)=>`<div class="chips">${arr.map(n=>`<button class="chip ${(x[t]||[]).includes(n)?'on':''}" onclick="foodTg('${f.k}','${t}','${n}')">${n}</button>`).join('')}</div>`;
+ return `<details class="food" ${openFood.has(f.k)?'open':''} ontoggle="this.open?openFood.add('${f.k}'):openFood.delete('${f.k}')"><summary><span>O que comi${sel.length?': <b>'+esc(sel.join(', '))+'</b>':''}</span></summary>
+ <div class="eyebrow" style="margin:10px 0 6px">Proteína</div>${chips(PROTS,'p')}${f.v?`<div class="eyebrow" style="margin:12px 0 6px">Verduras e legumes</div>${chips(VERDS,'v')}`:''}</details>`}
+function foodTg(k,t,n){const d=D();d.food=d.food||{};const x=d.food[k]=d.food[k]||{p:[],v:[]};x[t]=x[t]||[];const i=x[t].indexOf(n);i>=0?x[t].splice(i,1):x[t].push(n);
+ const f=P().meals.map(m=>m.food).find(z=>z&&z.k===k);if(f){if(f.p&&x.p.length)d.chk[f.p]=true;if(f.v&&(x.v||[]).length)d.chk[f.v]=true}
+ if(P().redMeat)d.carne=Object.values(d.food).some(z=>(z.p||[]).includes('Carne vermelha'));save();render()}
 function tg(id,w){const d=D();if(w)d.whey=d.whey?0:1;else d.chk[id]=!d.chk[id];save();render()}
 function setWhey(n){const d=D();d.whey=d.whey===n?0:n;save();render()}
 
@@ -508,7 +518,7 @@ function rMais(){
  <div class="card"><h3>Backup</h3><div class="muted">Último backup: ${S.lastBackup?brD(S.lastBackup):'nunca'}</div>
  <div class="row" style="margin-top:10px"><button class="btn p" onclick="exp()">Exportar JSON</button><button class="btn" onclick="$('#imp').click()">Importar</button><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="imp(this.files[0])"></div>
  <button class="btn sm d" style="margin-top:12px" onclick="if(confirm('Apagar TODOS os dados?')&&confirm('Tem certeza? Não dá para desfazer.')){S=def();save();render()}">Apagar tudo</button></div>
- <div class="muted" style="text-align:center;margin:8px 0">D.fit v7.7</div>`;
+ <div class="muted" style="text-align:center;margin:8px 0">D.fit v7.8</div>`;
 }
 function setPhase(n){if(n===1&&!S.starts[1]){const v=prompt('Data de início da Fase 1 (AAAA-MM-DD):',dk());if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('Defina a data de início');return}S.starts[1]=v}S.phase=n;save();render()}
 function askNotif(){try{if(!('Notification' in window)){toast('Notificações não suportadas aqui');return}Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações permitidas':'Permissão negada'))}catch(e){toast('Não foi possível')}}
