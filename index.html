@@ -232,11 +232,12 @@ const PHASES={
 };
 PHASES[2]={nome:'Redox',dias:30,carb:40,redMeat:{max:2,g:200},
  meals:[
+  {n:'Regra do dia',items:[{id:'r_acucar',n:'Açúcar zero (só adoçante)'}]},
   {n:'Desjejum',items:[{id:'d_term',s:'bestterm'},{id:'d_poli',s:'polivit'},{id:'d_ovos',n:'Ovos'}]},
   {n:'Café da manhã',items:[{id:'c_queijo',n:'Queijo'},{id:'c_cafe',n:'1 xícara de café ou Best Coffee'},{id:'c_mck',s:'bestmck'}]},
-  {n:'Almoço',items:[{id:'a_cmp',s:'calmagpot'},{id:'a_prot',n:'Porção de proteína livre'},{id:'a_verd',n:'Verduras, legumes e saladas livres'},{id:'a_emag',s:'bestemag'},{id:'a_inib',s:'bestinib'},{id:'a_lax',s:'bestlax'},{id:'a_omega',s:'omega'}]},
+  {n:'Almoço',items:[{id:'a_cmp',s:'calmagpot'},{id:'a_prot',n:'Porção de proteína livre'},{id:'a_verd',n:'Verduras, legumes e saladas livres'},{id:'a_arroz',n:'Arroz e feijão: até 2 colheres de arroz + 1 concha pequena de feijão'},{id:'a_emag',s:'bestemag'},{id:'a_inib',s:'bestinib'},{id:'a_lax',s:'bestlax'},{id:'a_omega',s:'omega'}]},
   {n:'Lanche da tarde',items:[{id:'l_nuts',n:'25 g de amêndoas, avelãs ou nozes (3 unid.)',carb:5},{id:'l_whey',s:'whey',whey:true},{id:'l_crea',s:'creatina'},{id:'l_pre',s:'prebio'}]},
-  {n:'Jantar',items:[{id:'j_prot',n:'Porção de proteína livre (ou 1 copo de whey)'},{id:'j_verd',n:'Verduras e saladas autorizadas'},{id:'j_emag',s:'bestemag'},{id:'j_inib',s:'bestinib'},{id:'j_lax',s:'bestlax'},{id:'j_omega',s:'omega'}]}
+  {n:'Jantar',items:[{id:'j_prot',n:'Porção de proteína livre (ou 1 copo de whey)'},{id:'j_verd',n:'Verduras e saladas autorizadas'},{id:'j_semarroz',n:'Sem arroz e sem feijão'},{id:'j_emag',s:'bestemag'},{id:'j_inib',s:'bestinib'},{id:'j_lax',s:'bestlax'},{id:'j_omega',s:'omega'}]}
  ],
  treino:{walk:[20,30],walkName:'Esteira leve',dias:[2,4,5,6],byDay:{2:'A',4:'B',5:'A',6:'B'},cross:[1,3],
   regra:'Semana: CrossFit seg e qua · Musculação ter, qui, sex e sáb · Domingo livre (caminhada, outro treino ou reposição de dia perdido). Musculação: 3 séries de 12–15, 60 s de descanso, carga moderada. Depois, 20–30 min de esteira leve.',
@@ -259,6 +260,7 @@ PHASES[2]={nome:'Redox',dias:30,carb:40,redMeat:{max:2,g:200},
     {id:'b_abd',n:'Abdominal na máquina',series:3,reps:'15',dica:'Carga leve, enrole o tronco contraindo o abdômen. Sem puxar com os braços.'}]}
   }},
  guia:[
+  ['Combinado (adaptação · confirmar com a nutricionista)',ul(['<b>Açúcar zero</b>: só adoçante no café e nas bebidas','<b>Almoço</b>: até 2 colheres de arroz + 1 concha pequena de feijão','<b>Jantar</b>: só proteína e legumes, sem arroz e sem feijão','Pão, massa, batata e doces continuam fora'])],
   ['Proteínas autorizadas (quantidade liberada)',ul(['Carne vermelha e branca: boi, porco, cordeiro, peru, frango, galinha','<b>Carne vermelha: 2x por semana, 200 g</b> (anotado a caneta)','Peixes e frutos do mar','Ovos e queijos','Embutidos: presunto, mortadela, salame, linguiça, salsicha, peito de peru'])],
   ['Saladas, verduras e legumes (crus e cozidos)','<p>Abobrinha, acelga, agrião, aipo, alface, almeirão, azeitona, berinjela, couve-flor, pimentão, brócolis, endívia, quiabo, cebola, cebolinha, escarola, rabanete, champignon, espinafre, rúcula, chicória, nabo, salsão, couve, maxixe, tomate, chuchu, pepino.</p>'],
   ['Liberados',ul(['Leite zero lactose (conta no carbo)','Gelatina zero','Whey no lanche: 8 g de carbo por dosador','No jantar, a proteína pode ser trocada por 1 copo de whey','Creatina e prebiótico (0 g de carbo)'])],
@@ -506,7 +508,7 @@ function rMais(){
  <div class="card"><h3>Backup</h3><div class="muted">Último backup: ${S.lastBackup?brD(S.lastBackup):'nunca'}</div>
  <div class="row" style="margin-top:10px"><button class="btn p" onclick="exp()">Exportar JSON</button><button class="btn" onclick="$('#imp').click()">Importar</button><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="imp(this.files[0])"></div>
  <button class="btn sm d" style="margin-top:12px" onclick="if(confirm('Apagar TODOS os dados?')&&confirm('Tem certeza? Não dá para desfazer.')){S=def();save();render()}">Apagar tudo</button></div>
- <div class="muted" style="text-align:center;margin:8px 0">D.fit v7.4</div>`;
+ <div class="muted" style="text-align:center;margin:8px 0">D.fit v7.5</div>`;
 }
 function setPhase(n){if(n===1&&!S.starts[1]){const v=prompt('Data de início da Fase 1 (AAAA-MM-DD):',dk());if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('Defina a data de início');return}S.starts[1]=v}S.phase=n;save();render()}
 function askNotif(){try{if(!('Notification' in window)){toast('Notificações não suportadas aqui');return}Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações permitidas':'Permissão negada'))}catch(e){toast('Não foi possível')}}
