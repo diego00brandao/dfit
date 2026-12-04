@@ -238,21 +238,23 @@ PHASES[2]={nome:'Redox',dias:30,carb:40,redMeat:{max:2,g:200},
   {n:'Lanche da tarde',items:[{id:'l_nuts',n:'25 g de amêndoas, avelãs ou nozes (3 unid.)',carb:5},{id:'l_whey',s:'whey',whey:true},{id:'l_crea',s:'creatina'},{id:'l_pre',s:'prebio'}]},
   {n:'Jantar',items:[{id:'j_prot',n:'Porção de proteína livre (ou 1 copo de whey)'},{id:'j_verd',n:'Verduras e saladas autorizadas'},{id:'j_emag',s:'bestemag'},{id:'j_inib',s:'bestinib'},{id:'j_lax',s:'bestlax'},{id:'j_omega',s:'omega'}]}
  ],
- treino:{walk:[20,30],walkName:'Esteira leve',dias:[1,3,5,6],byDay:{1:'A',3:'B',5:'A',6:'B'},
-  regra:'Fase 2: proibido exercício intenso. Musculação com pouco peso: 3 séries de 12–15, 60 s de descanso, terminando sem ficar ofegante. Depois, 20–30 min de esteira leve. Pós-operatório: respiração solta, sem prender o ar; abdominal só depois de ~2 meses da cirurgia (meados de dezembro).',
+ treino:{walk:[20,30],walkName:'Esteira leve',dias:[2,4,5,6],byDay:{2:'A',4:'B',5:'A',6:'B'},cross:[1,3],
+  regra:'Semana: CrossFit seg e qua · Musculação ter, qui, sex e sáb · Domingo livre (caminhada, outro treino ou reposição de dia perdido). Musculação: 3 séries de 12–15, 60 s de descanso, carga moderada. Depois, 20–30 min de esteira leve.',
   workouts:{
    A:{n:'Treino A · Superiores',ex:[
     {id:'a_supino',n:'Supino na máquina',series:3,reps:'12–15',dica:'Costas apoiadas, empurre sem travar os cotovelos. Expire ao empurrar.'},
     {id:'a_puxada',n:'Puxada frontal',series:3,reps:'12–15',dica:'Puxe a barra até a altura do queixo, peito aberto, sem jogar o tronco para trás.'},
     {id:'a_remada',n:'Remada sentada',series:3,reps:'12–15',dica:'Coluna reta, cotovelos rentes ao corpo, junte as escápulas no final.'},
     {id:'a_lateral',n:'Elevação lateral com halter',series:3,reps:'12–15',dica:'Halter leve, suba até a linha dos ombros, ombros relaxados.'},
-    {id:'a_rosca',n:'Rosca com halter',series:3,reps:'12–15',dica:'Cotovelos colados no corpo, suba e desça devagar.'}]},
+    {id:'a_rosca',n:'Rosca com halter',series:3,reps:'12–15',dica:'Cotovelos colados no corpo, suba e desça devagar.'},
+    {id:'a_prancha',n:'Prancha',series:3,reps:'30 s',dica:'Antebraços no chão, corpo reto, abdômen contraído. Não deixe o quadril cair.'}]},
    B:{n:'Treino B · Inferiores',ex:[
     {id:'b_leg',n:'Leg press',series:3,reps:'12–15',dica:'Pés na largura dos ombros, desça até ~90° nos joelhos, sem tirar o quadril do banco.'},
     {id:'b_ext',n:'Cadeira extensora',series:3,reps:'12–15',dica:'Estenda as pernas sem dar tranco e desça devagar.'},
     {id:'b_flex',n:'Mesa flexora',series:3,reps:'12–15',dica:'Quadril colado no banco, flexione os joelhos com controle.'},
     {id:'b_pelvica',n:'Elevação pélvica na máquina',series:3,reps:'12–15',dica:'Suba o quadril contraindo os glúteos, segure 1 s em cima. Pescoço relaxado.'},
-    {id:'b_pant',n:'Panturrilha',series:3,reps:'12–15',dica:'Suba na ponta dos pés, segure 1 s e desça alongando.'}]}
+    {id:'b_pant',n:'Panturrilha',series:3,reps:'12–15',dica:'Suba na ponta dos pés, segure 1 s e desça alongando.'},
+    {id:'b_abd',n:'Abdominal na máquina',series:3,reps:'15',dica:'Carga leve, enrole o tronco contraindo o abdômen. Sem puxar com os braços.'}]}
   }},
  guia:[
   ['Proteínas autorizadas (quantidade liberada)',ul(['Carne vermelha e branca: boi, porco, cordeiro, peru, frango, galinha','<b>Carne vermelha: 2x por semana, 200 g</b> (anotado a caneta)','Peixes e frutos do mar','Ovos e queijos','Embutidos: presunto, mortadela, salame, linguiça, salsicha, peito de peru'])],
@@ -424,7 +426,8 @@ function rTreino(){
   const tot=EX.reduce((a,e)=>a+e.series,0),ok=EX.reduce((a,e)=>a+(d.wk[e.id]||[]).filter(x=>x&&x.ok).length,0);
   const sw=W&&!t.byDay[wd]?`<div class="pill" style="margin-bottom:10px">${Object.keys(t.workouts).map(k=>`<button class="${(d.wkSel||'A')===k?'on':''}" onclick="D().wkSel='${k}';save();render()">Treino ${k}</button>`).join('')}</div>`:'';
   h+=`<div class="card"><h3>${W?W.n:'Musculação leve'}<span class="muted">${ok}/${tot} séries</span></h3>${sw}<div class="muted" style="margin-bottom:10px">Carga leve · descanso 60 s · marque ✓ e o descanso inicia sozinho.</div>${ex}</div>`;
- }else h+=`<div class="card"><h3>Musculação leve</h3><div class="muted">Hoje não é dia de musculação (${t.dias.map(x=>DN[x]).join(', ')}). Só ${t.walkName?'a esteira/caminhada':'a caminhada'}.</div><button class="btn sm" style="margin-top:10px" onclick="D().forceWk=true;save();render()">Treinar mesmo assim</button></div>`;
+ }else if(t.cross&&t.cross.includes(wd))h+=`<div class="card"><h3>CrossFit</h3><div class="item ${d.cross?'done':''}" onclick="D().cross=!D().cross;save();render()"><div class="chk ${d.cross?'on':''}"></div><div class="lb">Fiz o CrossFit hoje</div></div><button class="btn sm" style="margin-top:10px" onclick="D().forceWk=true;save();render()">Fazer musculação no lugar</button></div>`;
+ else h+=`<div class="card"><h3>Domingo livre</h3><div class="muted">Caminhada, outro treino ou reposição de um dia perdido.</div><button class="btn sm" style="margin-top:10px" onclick="D().forceWk=true;save();render()">Fazer musculação hoje</button></div>`;
  h+=`<div class="card muted">${t.regra}</div>`;
  return h;
 }
@@ -501,7 +504,7 @@ function rMais(){
  <div class="card"><h3>Backup</h3><div class="muted">Último backup: ${S.lastBackup?brD(S.lastBackup):'nunca'}</div>
  <div class="row" style="margin-top:10px"><button class="btn p" onclick="exp()">Exportar JSON</button><button class="btn" onclick="$('#imp').click()">Importar</button><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="imp(this.files[0])"></div>
  <button class="btn sm d" style="margin-top:12px" onclick="if(confirm('Apagar TODOS os dados?')&&confirm('Tem certeza? Não dá para desfazer.')){S=def();save();render()}">Apagar tudo</button></div>
- <div class="muted" style="text-align:center;margin:8px 0">D.fit v7.2</div>`;
+ <div class="muted" style="text-align:center;margin:8px 0">D.fit v7.3</div>`;
 }
 function setPhase(n){if(n===1&&!S.starts[1]){const v=prompt('Data de início da Fase 1 (AAAA-MM-DD):',dk());if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('Defina a data de início');return}S.starts[1]=v}S.phase=n;save();render()}
 function askNotif(){try{if(!('Notification' in window)){toast('Notificações não suportadas aqui');return}Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações permitidas':'Permissão negada'))}catch(e){toast('Não foi possível')}}
