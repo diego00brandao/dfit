@@ -236,7 +236,7 @@ PHASES[2]={nome:'Redox',dias:30,carb:40,redMeat:{max:2,g:200},
   {n:'Desjejum',items:[{id:'d_term',s:'bestterm'},{id:'d_poli',s:'polivit'},{id:'d_ovos',n:'Ovos'}]},
   {n:'Café da manhã',items:[{id:'c_queijo',n:'Queijo'},{id:'c_cafe',n:'1 xícara de café ou Best Coffee'},{id:'c_mck',s:'bestmck'}]},
   {n:'Almoço',items:[{id:'a_cmp',s:'calmagpot'},{id:'a_prot',n:'Porção de proteína livre'},{id:'a_verd',n:'Verduras, legumes e saladas livres'},{id:'a_arroz',n:'Arroz e feijão: até 2 colheres de arroz + 1 concha pequena de feijão'},{id:'a_emag',s:'bestemag'},{id:'a_inib',s:'bestinib'},{id:'a_lax',s:'bestlax'},{id:'a_omega',s:'omega'}]},
-  {n:'Lanche da tarde',items:[{id:'l_ovo',n:'1 a 2 ovos cozidos'},{id:'l_whey',s:'whey',whey:true},{id:'l_crea',s:'creatina'},{id:'l_pre',s:'prebio'}]},
+  {n:'Lanche da tarde',items:[{id:'l_ovo',n:'2 ovos cozidos'},{id:'l_whey',s:'whey',whey:true},{id:'l_crea',s:'creatina'},{id:'l_pre',s:'prebio'}]},
   {n:'Jantar',items:[{id:'j_prot',n:'Porção de proteína livre (ou 1 copo de whey)'},{id:'j_verd',n:'Verduras e saladas autorizadas'},{id:'j_semarroz',n:'Sem arroz e sem feijão'},{id:'j_emag',s:'bestemag'},{id:'j_inib',s:'bestinib'},{id:'j_lax',s:'bestlax'},{id:'j_omega',s:'omega'}]}
  ],
  treino:{walk:[20,30],walkName:'Esteira leve',dias:[2,4,5,6],byDay:{2:'A',4:'B',5:'A',6:'B'},cross:[1,3],
@@ -260,7 +260,7 @@ PHASES[2]={nome:'Redox',dias:30,carb:40,redMeat:{max:2,g:200},
     {id:'b_abd',n:'Abdominal na máquina',series:3,reps:'15',dica:'Carga leve, enrole o tronco contraindo o abdômen. Sem puxar com os braços.'}]}
   }},
  guia:[
-  ['Combinado (adaptação · confirmar com a nutricionista)',ul(['<b>Açúcar zero</b>: só adoçante no café e nas bebidas','<b>Almoço</b>: até 2 colheres de arroz + 1 concha pequena de feijão','<b>Jantar</b>: só proteína e legumes, sem arroz e sem feijão','Pão, massa, batata e doces continuam fora','<b>Lanche</b>: ovo cozido no lugar das castanhas'])],
+  ['Combinado (adaptação · confirmar com a nutricionista)',ul(['<b>Açúcar zero</b>: só adoçante no café e nas bebidas','<b>Almoço</b>: até 2 colheres de arroz + 1 concha pequena de feijão','<b>Jantar</b>: só proteína e legumes, sem arroz e sem feijão','Pão, massa, batata e doces continuam fora','<b>Lanche</b>: 2 ovos cozidos no lugar das castanhas'])],
   ['Proteínas autorizadas (quantidade liberada)',ul(['Carne vermelha e branca: boi, porco, cordeiro, peru, frango, galinha','<b>Carne vermelha: 2x por semana, 200 g</b> (anotado a caneta)','Peixes e frutos do mar','Ovos e queijos','Embutidos: presunto, mortadela, salame, linguiça, salsicha, peito de peru'])],
   ['Saladas, verduras e legumes (crus e cozidos)','<p>Abobrinha, acelga, agrião, aipo, alface, almeirão, azeitona, berinjela, couve-flor, pimentão, brócolis, endívia, quiabo, cebola, cebolinha, escarola, rabanete, champignon, espinafre, rúcula, chicória, nabo, salsão, couve, maxixe, tomate, chuchu, pepino.</p>'],
   ['Liberados',ul(['Leite zero lactose (conta no carbo)','Gelatina zero','Whey no lanche: 8 g de carbo por dosador','No jantar, a proteína pode ser trocada por 1 copo de whey','Creatina e prebiótico (0 g de carbo)'])],
@@ -280,7 +280,7 @@ function def(){return{v2:1,v3:1,v4:1,v5:1,v6:1,phase:1,starts:{1:'2026-11-08',2:
  supps:Object.fromEntries(Object.entries(SUPPS).map(([k,v])=>[k,v.on])),
  days:{},evo:[{...EVO0}],perfil:{altura:'178',pesoIni:'97.7',meta:'90'},favs:[],fired:{},walkRun:{t0:null,acc:0},lastBackup:'',
  rem:REM0()}}
-function REM0(){return [{h:'06:50',t:'Levantar',on:true},{h:'08:30',t:'Café: ovos, queijo + Polivitamínico',on:true},{h:'10:00',t:'Beber água',on:true},{h:'12:45',t:'Antes do almoço: Cálcio/Magnésio/Potássio',on:true},{h:'13:00',t:'Almoço + Ômega 3',on:true},{h:'15:00',t:'Beber água',on:true},{h:'17:00',t:'Lanche: ovo cozido + shake (whey, creatina, prebiótico)',on:true},{h:'20:30',t:'Jantar + Ômega 3',on:true},{h:'22:30',t:'Hora de dormir',on:true}]}
+function REM0(){return [{h:'06:50',t:'Levantar',on:true},{h:'08:30',t:'Café: ovos, queijo + Polivitamínico',on:true},{h:'10:00',t:'Beber água',on:true},{h:'12:45',t:'Antes do almoço: Cálcio/Magnésio/Potássio',on:true},{h:'13:00',t:'Almoço + Ômega 3',on:true},{h:'15:00',t:'Beber água',on:true},{h:'17:00',t:'Lanche: 2 ovos cozidos + shake (whey, creatina, prebiótico)',on:true},{h:'20:30',t:'Jantar + Ômega 3',on:true},{h:'22:30',t:'Hora de dormir',on:true}]}
 function migrate(s){const d=def();if(!s.v2){s.phase=0;s.starts={0:'2026-10-27',1:''};delete s.start;s.v2=1}if(!s.v3){s.liberado=true;s.academia='2026-11-16';s.v3=1}if(!s.v4){s.phase=1;s.starts=Object.assign({},s.starts||{},{1:'2026-11-08'});s.evo=s.evo||[];if(!s.evo.some(e=>e.d===EVO0.d))s.evo.push({...EVO0});s.perfil=s.perfil||{};if(!s.perfil.altura)s.perfil.altura='178';if(!s.perfil.pesoIni)s.perfil.pesoIni='97.7';if(!s.perfil.meta)s.perfil.meta='90';s.rem=REM0();if(s.supps){delete s.supps.ferritin;delete s.supps.minox}s.v4=1}if(!s.v5){s.starts=Object.assign({},s.starts||{},{2:'2026-11-16'});s.tirz={start:'2026-11-27',dose:'2,5 mg',dow:5,log:{}};s.rem=REM0();s.v5=1}if(!s.v6){s.starts=Object.assign({},s.starts||{},{2:'2026-11-15'});s.v6=1}return Object.assign(d,s,{supps:Object.assign(d.supps,s.supps||{}),starts:Object.assign(d.starts,s.starts||{}),tirz:Object.assign(d.tirz,s.tirz||{})})}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return migrate(s)}catch(e){}return def()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -508,7 +508,7 @@ function rMais(){
  <div class="card"><h3>Backup</h3><div class="muted">Último backup: ${S.lastBackup?brD(S.lastBackup):'nunca'}</div>
  <div class="row" style="margin-top:10px"><button class="btn p" onclick="exp()">Exportar JSON</button><button class="btn" onclick="$('#imp').click()">Importar</button><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="imp(this.files[0])"></div>
  <button class="btn sm d" style="margin-top:12px" onclick="if(confirm('Apagar TODOS os dados?')&&confirm('Tem certeza? Não dá para desfazer.')){S=def();save();render()}">Apagar tudo</button></div>
- <div class="muted" style="text-align:center;margin:8px 0">D.fit v7.6</div>`;
+ <div class="muted" style="text-align:center;margin:8px 0">D.fit v7.7</div>`;
 }
 function setPhase(n){if(n===1&&!S.starts[1]){const v=prompt('Data de início da Fase 1 (AAAA-MM-DD):',dk());if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('Defina a data de início');return}S.starts[1]=v}S.phase=n;save();render()}
 function askNotif(){try{if(!('Notification' in window)){toast('Notificações não suportadas aqui');return}Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações permitidas':'Permissão negada'))}catch(e){toast('Não foi possível')}}
