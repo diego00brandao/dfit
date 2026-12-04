@@ -375,16 +375,17 @@ function tirzCard(){const t=S.tirz;if(!t||!t.start)return '';
  <div class="muted" style="margin-top:8px">Enjoo forte, vômito persistente ou dor abdominal intensa: procure um médico.</div></div>`}
 function tirzTg(sug){const t=S.tirz;if(t.log[sel])delete t.log[sel];else t.log[sel]={site:sug};save();render()}
 function tirzSite(v){S.tirz.log[sel]={site:v};save();render()}
-const PROTS=['Frango','Carne vermelha','Porco','Peru','Cordeiro','Peixe','Frutos do mar','Ovo','Queijo','Embutidos'];
+const PROTS=['Frango','Peixe','Ovo','Queijo','Porco'];
+const REDS=['Bife','Carne moída','Carne de panela','Alcatra','Patinho','Picanha','Contrafilé','Costela','Músculo','Acém','Cordeiro'];
 const VERDS=['Abobrinha','Acelga','Agrião','Aipo','Alface','Almeirão','Azeitona','Berinjela','Brócolis','Cebola','Cebolinha','Champignon','Chicória','Chuchu','Couve','Couve-flor','Endívia','Escarola','Espinafre','Maxixe','Nabo','Pepino','Pimentão','Quiabo','Rabanete','Rúcula','Salsão','Tomate'];
 const openFood=new Set();
 function foodBox(f){const d=D();d.food=d.food||{};const x=d.food[f.k]||{p:[],v:[]};const sel=[...(x.p||[]),...(x.v||[])];
  const chips=(arr,t)=>`<div class="chips">${arr.map(n=>`<button class="chip ${(x[t]||[]).includes(n)?'on':''}" onclick="foodTg('${f.k}','${t}','${n}')">${n}</button>`).join('')}</div>`;
  return `<details class="food" ${openFood.has(f.k)?'open':''} ontoggle="this.open?openFood.add('${f.k}'):openFood.delete('${f.k}')"><summary><span>O que comi${sel.length?': <b>'+esc(sel.join(', '))+'</b>':''}</span></summary>
- <div class="eyebrow" style="margin:10px 0 6px">Proteína</div>${chips(PROTS,'p')}${f.v?`<div class="eyebrow" style="margin:12px 0 6px">Verduras e legumes</div>${chips(VERDS,'v')}`:''}</details>`}
+ <div class="eyebrow" style="margin:10px 0 6px">Proteína</div>${chips(PROTS,'p')}<div class="eyebrow" style="margin:12px 0 6px">Carne vermelha · máx. 2x na semana</div>${chips(REDS,'p')}${f.v?`<div class="eyebrow" style="margin:12px 0 6px">Verduras e legumes</div>${chips(VERDS,'v')}`:''}</details>`}
 function foodTg(k,t,n){const d=D();d.food=d.food||{};const x=d.food[k]=d.food[k]||{p:[],v:[]};x[t]=x[t]||[];const i=x[t].indexOf(n);i>=0?x[t].splice(i,1):x[t].push(n);
  const f=P().meals.map(m=>m.food).find(z=>z&&z.k===k);if(f){if(f.p&&x.p.length)d.chk[f.p]=true;if(f.v&&(x.v||[]).length)d.chk[f.v]=true}
- if(P().redMeat)d.carne=Object.values(d.food).some(z=>(z.p||[]).includes('Carne vermelha'));save();render()}
+ if(P().redMeat)d.carne=Object.values(d.food).some(z=>(z.p||[]).some(n=>n==='Carne vermelha'||REDS.includes(n)));save();render()}
 function tg(id,w){const d=D();if(w)d.whey=d.whey?0:1;else d.chk[id]=!d.chk[id];save();render()}
 function setWhey(n){const d=D();d.whey=d.whey===n?0:n;save();render()}
 
@@ -518,7 +519,7 @@ function rMais(){
  <div class="card"><h3>Backup</h3><div class="muted">Último backup: ${S.lastBackup?brD(S.lastBackup):'nunca'}</div>
  <div class="row" style="margin-top:10px"><button class="btn p" onclick="exp()">Exportar JSON</button><button class="btn" onclick="$('#imp').click()">Importar</button><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="imp(this.files[0])"></div>
  <button class="btn sm d" style="margin-top:12px" onclick="if(confirm('Apagar TODOS os dados?')&&confirm('Tem certeza? Não dá para desfazer.')){S=def();save();render()}">Apagar tudo</button></div>
- <div class="muted" style="text-align:center;margin:8px 0">D.fit v7.8</div>`;
+ <div class="muted" style="text-align:center;margin:8px 0">D.fit v7.9</div>`;
 }
 function setPhase(n){if(n===1&&!S.starts[1]){const v=prompt('Data de início da Fase 1 (AAAA-MM-DD):',dk());if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('Defina a data de início');return}S.starts[1]=v}S.phase=n;save();render()}
 function askNotif(){try{if(!('Notification' in window)){toast('Notificações não suportadas aqui');return}Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações permitidas':'Permissão negada'))}catch(e){toast('Não foi possível')}}
