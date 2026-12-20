@@ -414,6 +414,20 @@ const EQ={
 const PHOTO={a_supino:'Machine_Bench_Press',a_puxada:'Wide-Grip_Lat_Pulldown',a_remada:'Seated_Cable_Rows',a_lateral:'Side_Lateral_Raise',a_rosca:'Dumbbell_Bicep_Curl',a_prancha:'Plank',
  b_leg:'Leg_Press',b_ext:'Leg_Extensions',b_flex:'Lying_Leg_Curls',b_bulg:'Split_Squat_with_Dumbbells',b_abdut:'Thigh_Abductor',b_sumo:'Plie_Dumbbell_Squat',b_pant:'Standing_Calf_Raises',b_infra:'Flat_Bench_Lying_Leg_Raise',
  c_flexao:'Pushups',c_puxada:'Band_Pull_Apart',c_remada:'Seated_Cable_Rows',c_lateral:'Lateral_Raise_-_With_Bands',c_rosca:'Dumbbell_Bicep_Curl',c_agacha:'Bodyweight_Squat',c_afundo:'Bodyweight_Walking_Lunge',c_ponte:'Butt_Lift_Bridge',c_bulg:'Split_Squats',c_abd:'Monster_Walk',c_sumo:'Plie_Dumbbell_Squat',c_pant:'Standing_Calf_Raises'};
+const MOB=[
+ {id:'m_gato',n:'Gato e camelo',series:2,reps:'10',dica:'De quatro apoios, arredonde as costas olhando o umbigo e depois afunde a lombar olhando para frente. Devagar.',ph:'Cat_Stretch',m:['lombar','costas']},
+ {id:'m_crianca',n:'Postura da criança',series:2,reps:'30 s',dica:'Sente sobre os calcanhares e leve os braços à frente, soltando a lombar.',ph:'Childs_Pose',m:['lombar','costas']},
+ {id:'m_flexor',n:'Alongamento do quadril ajoelhado (direito primeiro)',series:2,reps:'30 s cada lado',dica:'Joelho direito no chão, outro pé à frente. Contraia o bumbum e leve o quadril levemente à frente. Sem dor.',ph:'Kneeling_Hip_Flexor',m:['quadriceps','lombar']},
+ {id:'m_circ',n:'Círculos de quadril em pé',series:2,reps:'10 cada lado',dica:'Apoie-se numa parede e faça círculos amplos com o joelho, começando pela perna direita.',ph:'Standing_Hip_Circles',m:['gluteos','adutores']},
+ {id:'m_virilha',n:'Alongamento da virilha deitado',series:2,reps:'30 s cada lado',dica:'Deitado, dobre um joelho e deixe-o cair para o lado com calma. Comece pelo direito. Pare se fisgar.',ph:'Side_Lying_Groin_Stretch',m:['adutores']},
+ {id:'m_tornozelo',n:'Círculos de tornozelo',series:2,reps:'10 cada lado',dica:'Gire o pé devagar nos dois sentidos, começando pelo direito.',ph:'Ankle_Circles',m:['panturrilha']},
+ {id:'m_ponte1',n:'Ponte com uma perna (direita primeiro)',series:3,reps:'10 cada lado',dica:'Deitado, um pé no chão e a outra perna esticada. Suba o quadril e segure 3 s em cima. Mesmo número dos dois lados.',ph:'Single_Leg_Glute_Bridge',m:['gluteos','posterior']},
+ {id:'m_lateral',n:'Elevação lateral da perna, apoiado (direita primeiro)',series:2,reps:'12 cada lado',dica:'Segure numa cadeira e abra a perna para o lado sem inclinar o tronco. Movimento curto e controlado.',ph:'Side_Leg_Raises',m:['gluteos']},
+ {id:'m_deadbug',n:'Dead bug',series:2,reps:'8 cada lado',dica:'Deitado, braços para cima e joelhos a 90°. Estique braço e perna opostos sem tirar a lombar do chão.',ph:'Dead_Bug',m:['abdomen','lombar']},
+ {id:'m_rotext',n:'Rotação externa com elástico',series:2,reps:'12 cada braço',dica:'Cotovelo colado no corpo a 90°. Gire o antebraço para fora contra o elástico, devagar.',ph:'External_Rotation_with_Band',m:['ombrosT']},
+ {id:'m_pant',n:'Panturrilha lenta',series:2,reps:'12',dica:'Suba na ponta dos pés e desça em 3 segundos, cuidando para o pé direito não virar.',ph:'Standing_Calf_Raises',m:['panturrilha']}
+];
+MOB.forEach(e=>{PHOTO[e.id]=e.ph;EXFIG[e.id]=['',e.m]});
 const NODB=['c_lateral','c_rosca','c_sumo'];
 const MNAME={peito:'Peito',ombros:'Ombros',ombrosT:'Ombro posterior',triceps:'Tríceps',biceps:'Bíceps',costas:'Costas',abdomen:'Abdômen',obliquos:'Oblíquos',quadriceps:'Quadríceps',posterior:'Posterior de coxa',gluteos:'Glúteos',adutores:'Parte interna da coxa',panturrilha:'Panturrilha',lombar:'Lombar'};
 const CASA={a_supino:{id:'c_flexao',n:'Flexão de braço (joelhos no chão se precisar)',dica:'Mãos um pouco mais abertas que os ombros, corpo reto. Desça o peito até perto do chão e empurre.'},
@@ -536,9 +550,9 @@ function agua(n){const d=D();d.agua=Math.max(0,d.agua+n);save();render()}
 /* ===== TREINO ===== */
 const walkSec=()=>S.walkRun.acc+(S.walkRun.t0?(Date.now()-S.walkRun.t0)/1000:0);
 function rTreino(){
- const d=D(),t=P().treino,wd=parse(sel).getDay(),isDay=t.dias.includes(wd),run=!!S.walkRun.t0,wk=walkT2();
- const W=t.workouts?t.workouts[t.byDay[wd]||d.wkSel||'A']:null,EX=(W?W.ex:t.ex).map(e=>S.local==='casa'&&CASA[e.id]?Object.assign({},e,CASA[e.id]):e),DN=['dom','seg','ter','qua','qui','sex','sáb'];
- let h=(t.workouts?`<div class="pill" style="margin-bottom:12px"><button class="${S.local!=='casa'?'on':''}" onclick="S.local='academia';save();render()">Academia</button><button class="${S.local==='casa'?'on':''}" onclick="S.local='casa';save();render()">Em casa</button></div>`:'')+`<div class="card"><h3>${t.walkName||'Caminhada'}<span class="muted">${wk[0]}–${wk[1]} min/dia</span></h3>
+ const d=D(),t=P().treino,wd=parse(sel).getDay(),isDay=S.local==='mob'||t.dias.includes(wd),run=!!S.walkRun.t0,wk=walkT2();
+ const W=t.workouts?t.workouts[t.byDay[wd]||d.wkSel||'A']:null,EX=S.local==='mob'?MOB:(W?W.ex:t.ex).map(e=>S.local==='casa'&&CASA[e.id]?Object.assign({},e,CASA[e.id]):e),DN=['dom','seg','ter','qua','qui','sex','sáb'];
+ let h=(t.workouts?`<div class="pill" style="margin-bottom:12px"><button class="${S.local!=='casa'?'on':''}" onclick="S.local='academia';save();render()">Academia</button><button class="${S.local==='casa'?'on':''}" onclick="S.local='casa';save();render()">Em casa</button><button class="${S.local==='mob'?'on':''}" onclick="S.local='mob';save();render()">Mobilidade</button></div>${S.local==='mob'?'<div class="card note">Rotina leve, uns 15 min, todos os dias ou antes do treino. <b>Comece sempre pelo lado direito</b> e faça o mesmo número dos dois lados. Um pouco de incômodo tudo bem; se a dor piorar ou continuar no dia seguinte, tire o exercício e procure um fisioterapeuta.</div>':''}`:'')+`<div class="card"><h3>${t.walkName||'Caminhada'}<span class="muted">${wk[0]}–${wk[1]} min/dia</span></h3>
  <div class="timer" id="wt">${mmss(walkSec())}</div>
  <div class="row" style="justify-content:center"><button class="btn p" onclick="walkT()">${run?'Pausar':'Iniciar'}</button><button class="btn" onclick="walkSave()">Salvar</button><button class="btn sm" onclick="walkZ()">Zerar</button></div>
  <div class="row" style="margin-top:12px;flex-wrap:nowrap"><div class="grow muted">Registrado: <b style="color:var(--tx)">${d.walk} min</b></div><input type="number" inputmode="numeric" style="width:80px" placeholder="min" id="wm"><button class="btn sm" onclick="walkM()">Lançar</button></div>
@@ -549,8 +563,8 @@ function rTreino(){
    for(let i=0;i<e.series;i++){const L=log[i]||{};s+=`<div class="muted">${i+1}</div><input placeholder="${e.reps}" value="${esc(L.r)}" onchange="setSet('${e.id}',${i},'r',this.value)"><input placeholder="Carga" value="${esc(L.c)}" onchange="setSet('${e.id}',${i},'c',this.value)"><div class="chk ${L.ok?'on':''}" onclick="okSet('${e.id}',${i})"></div>`}
    return `<div class="ex"><div class="row"><b class="grow">${e.n}</b><span class="tag">${e.series}× ${e.reps}</span></div><div class="muted" style="margin-top:4px">${e.dica}</div>${exFig(e.id)}<div class="sets"><div></div><div class="muted">Reps</div><div class="muted">Carga</div><div></div>${s}</div></div>`}).join('');
   const tot=EX.reduce((a,e)=>a+e.series,0),ok=EX.reduce((a,e)=>a+(d.wk[e.id]||[]).filter(x=>x&&x.ok).length,0);
-  const sw=W&&!t.byDay[wd]?`<div class="pill" style="margin-bottom:10px">${Object.keys(t.workouts).map(k=>`<button class="${(d.wkSel||'A')===k?'on':''}" onclick="D().wkSel='${k}';save();render()">Treino ${k}</button>`).join('')}</div>`:'';
-  h+=`<div class="card"><h3>${W?W.n:'Musculação leve'}<span class="muted">${ok}/${tot} séries</span></h3>${sw}<div class="muted" style="margin-bottom:10px">Carga leve · descanso 60 s · marque ✓ e o descanso inicia sozinho.</div>${ex}</div>`;
+  const sw=S.local!=='mob'&&W&&!t.byDay[wd]?`<div class="pill" style="margin-bottom:10px">${Object.keys(t.workouts).map(k=>`<button class="${(d.wkSel||'A')===k?'on':''}" onclick="D().wkSel='${k}';save();render()">Treino ${k}</button>`).join('')}</div>`:'';
+  h+=`<div class="card"><h3>${S.local==='mob'?'Mobilidade e dores':W?W.n:'Musculação leve'}<span class="muted">${ok}/${tot} séries</span></h3>${sw}<div class="muted" style="margin-bottom:10px">Carga leve · descanso 60 s · marque ✓ e o descanso inicia sozinho.</div>${ex}</div>`;
  }else if(t.cross&&t.cross.includes(wd))h+=`<div class="card"><h3>CrossFit</h3><div class="item ${d.cross?'done':''}" onclick="D().cross=!D().cross;save();render()"><div class="chk ${d.cross?'on':''}"></div><div class="lb">Fiz o CrossFit hoje</div></div><button class="btn sm" style="margin-top:10px" onclick="D().forceWk=true;save();render()">Fazer musculação no lugar</button></div>`;
  else h+=`<div class="card"><h3>Domingo livre</h3><div class="muted">Caminhada, outro treino ou reposição de um dia perdido.</div><button class="btn sm" style="margin-top:10px" onclick="D().forceWk=true;save();render()">Fazer musculação hoje</button></div>`;
  h+=`<div class="card muted">${t.regra}</div>`;
@@ -629,7 +643,7 @@ function rMais(){
  <div class="card"><h3>Backup</h3><div class="muted">Último backup: ${S.lastBackup?brD(S.lastBackup):'nunca'}</div>
  <div class="row" style="margin-top:10px"><button class="btn p" onclick="exp()">Exportar JSON</button><button class="btn" onclick="$('#imp').click()">Importar</button><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="imp(this.files[0])"></div>
  <button class="btn sm d" style="margin-top:12px" onclick="if(confirm('Apagar TODOS os dados?')&&confirm('Tem certeza? Não dá para desfazer.')){S=def();save();render()}">Apagar tudo</button></div>
- <div class="muted" style="text-align:center;margin:8px 0">D.fit v9 · Fotos dos exercícios: free-exercise-db (domínio público)</div>`;
+ <div class="muted" style="text-align:center;margin:8px 0">D.fit v9.1 · Fotos dos exercícios: free-exercise-db (domínio público)</div>`;
 }
 function setPhase(n){if(n===1&&!S.starts[1]){const v=prompt('Data de início da Fase 1 (AAAA-MM-DD):',dk());if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('Defina a data de início');return}S.starts[1]=v}S.phase=n;save();render()}
 function askNotif(){try{if(!('Notification' in window)){toast('Notificações não suportadas aqui');return}Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações permitidas':'Permissão negada'))}catch(e){toast('Não foi possível')}}
