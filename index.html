@@ -175,8 +175,8 @@ nav button[aria-current="true"] .ico{background:var(--ac-soft);color:var(--ac)}
 .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fthumb{position:relative}.fthumb img,.fimg{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;margin-top:6px;background:var(--surf2)}.fthumb .muted{font-size:11px;margin-top:3px}.fthumb .btn{position:absolute;top:10px;right:4px;min-height:26px;padding:0 7px;background:var(--surf)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--line2);font-size:13px;font-weight:600;color:var(--tx2);background:var(--surf)}.chip.on{background:var(--ok-soft);border-color:transparent;color:var(--ok)}details.food{margin-top:6px;border-top:1px solid var(--line);padding-top:10px}details.food summary{font-size:13.5px;color:var(--ac);font-weight:600}details.food summary b{color:var(--tx)}
 .exfig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;background:var(--surf2);border:1px solid var(--line);border-radius:12px;padding:8px}
-.av{width:100%;height:auto;display:block}.av polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.av-body{stroke:var(--ac);stroke-width:5}.av-limb2{stroke:var(--ac);stroke-width:5;opacity:.35}.av-head{fill:var(--ac)}.av-env{stroke:var(--tx3);stroke-width:2;fill:var(--tx3);opacity:.45}.av-db{fill:var(--tx2)}.av-bar{stroke:var(--tx2);stroke-width:3}
+.av{width:100%;height:auto;display:block;overflow:hidden}.av polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.av{--av-skin:#d9a27c;--av-hair:#2b1d14;--av-shirt:#3a6cf0;--av-shorts:#262c3a;--av-shoe:#eef0f6;--av-iron:#5b6272;--av-ol:#0d1018}.av-back{filter:brightness(.72)}.av-floor{fill:var(--tx3);opacity:.35}.av-eq{fill:var(--tx3);opacity:.55}
 .mmap{width:100%;height:auto;display:block}.sil *{fill:var(--line2)}.mm{fill:transparent}.mm.on{fill:var(--bad);opacity:.85}.mt{font-size:7px;fill:var(--tx3);text-anchor:middle}
 .mtags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.mtags .tag{font-size:10px;padding:2px 7px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -405,25 +405,33 @@ const CASA={a_supino:{id:'c_flexao',n:'Flexão de braço (joelhos no chão se pr
  b_abdut:{id:'c_abd',n:'Abdução em pé com elástico',reps:'15 cada perna',dica:'Elástico nos tornozelos. Abra uma perna para o lado sem inclinar o tronco.'},
  b_sumo:{id:'c_sumo',n:'Agachamento sumô com mochila',dica:'Pés bem afastados, segure uma mochila ou garrafão entre as pernas e desça com o tronco reto.'},
  b_pant:{id:'c_pant',n:'Panturrilha no degrau',dica:'Ponta dos pés num degrau. Suba o máximo, segure 1 s e desça alongando.'}};
-function avatarSVG(k){const A=ANIMS[k];if(!A)return '';const [a,b]=A.a,dur='2.4s';
- const pts=(p,ks)=>ks.map(j=>p[j].join(',')).join(' ');
- const line=(ks,cls)=>`<polyline class="${cls}" points="${pts(a,ks)}"><animate attributeName="points" dur="${dur}" repeatCount="indefinite" values="${pts(a,ks)};${pts(b,ks)};${pts(a,ks)}" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></polyline>`;
- const dot=(j,r,cls)=>`<circle class="${cls}" r="${r}" cx="${a[j][0]}" cy="${a[j][1]}"><animate attributeName="cx" dur="${dur}" repeatCount="indefinite" values="${a[j][0]};${b[j][0]};${a[j][0]}" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/><animate attributeName="cy" dur="${dur}" repeatCount="indefinite" values="${a[j][1]};${b[j][1]};${a[j][1]}" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></circle>`;
+const UPPER=['peito','ombros','ombrosT','triceps','biceps','costas'],LOWER=['quadriceps','posterior','gluteos','adutores','panturrilha'];
+const regionOf=ms=>ms.every(m=>UPPER.includes(m))?'up':ms.every(m=>LOWER.includes(m))?'low':'full';
+function avatarSVG(k,reg){const A=ANIMS[k];if(!A)return '';const [a,b]=A.a,dur='2.4s',ks='.45 0 .55 1;.45 0 .55 1';
+ let vb='0 0 120 112';if(reg&&reg!=='full'){const js=reg==='up'?['hd','nk','hp','e1','h1','e2','h2']:['hp','k1','f1','k2','f2'];const xs=[],ys=[];[a,b].forEach(p=>js.forEach(j=>{xs.push(p[j][0]);ys.push(p[j][1])}));let x0=Math.min(...xs)-14,x1=Math.max(...xs)+14,y0=Math.min(...ys)-14,y1=Math.max(...ys)+12;if(reg==='low')y1=Math.max(y1,113);const w=x1-x0,h=y1-y0,sz=Math.max(w,h*1.07);const cx=(x0+x1)/2,cy=(y0+y1)/2;vb=`${(cx-sz/2).toFixed(1)} ${(cy-sz/1.07/2).toFixed(1)} ${sz.toFixed(1)} ${(sz/1.07).toFixed(1)}`}
+ const an=(attr,v1,v2)=>`<animate attributeName="${attr}" dur="${dur}" repeatCount="indefinite" values="${v1};${v2};${v1}" keyTimes="0;.5;1" calcMode="spline" keySplines="${ks}"/>`;
+ const pts=(p,js)=>js.map(j=>p[j].join(',')).join(' ');
+ const seg=(js,w,col,back)=>{const v1=pts(a,js),v2=pts(b,js);return `<g${back?' class="av-back"':''}><polyline points="${v1}" stroke="var(--av-ol)" stroke-width="${w+2.6}">${an('points',v1,v2)}</polyline><polyline points="${v1}" stroke="${col}" stroke-width="${w}">${an('points',v1,v2)}</polyline></g>`};
+ const dot=(j,r,col,ol)=>`<circle r="${r}" cx="${a[j][0]}" cy="${a[j][1]}" fill="${col}"${ol?' stroke="var(--av-ol)" stroke-width="1.3"':''}>${an('cx',a[j][0],b[j][0])}${an('cy',a[j][1],b[j][1])}</circle>`;
+ const SK='var(--av-skin)',SH='var(--av-shirt)',SO='var(--av-shorts)',SN='var(--av-shoe)';
  let env='';const G=A.g;
- if(G==='floor')env='<line class="av-env" x1="4" y1="101" x2="116" y2="101"/>';
- else env='<line class="av-env" x1="4" y1="109" x2="116" y2="109"/>';
- if(G==='seat'){const hy=Math.round(a.hp[1])+3;env+=`<rect class="av-env" x="${a.hp[0]-14}" y="${hy}" width="22" height="5" rx="2"/><line class="av-env" x1="${a.hp[0]-4}" y1="${hy+5}" x2="${a.hp[0]-4}" y2="109"/>`}
- if(G==='bench')env+='<rect class="av-env" x="22" y="76" width="22" height="6" rx="2"/><line class="av-env" x1="33" y1="82" x2="33" y2="109"/>';
- if(G==='step')env+='<rect class="av-env" x="48" y="104" width="26" height="5" rx="1"/>';
- let eq='';if(A.bar)eq+=line(['h1','h2'],'av-bar');if(A.db)eq+=dot('h1',3.2,'av-db')+(A.db===1?dot('h2',3.2,'av-db'):'');if(A.plate)eq+=dot('f1',5,'av-db');
- return `<svg class="av" viewBox="0 0 120 112" aria-hidden="true">${env}${line(['hp','k2','f2'],'av-limb2')}${line(['nk','e2','h2'],'av-limb2')}${line(['nk','hp'],'av-body')}${line(['hp','k1','f1'],'av-body')}${line(['nk','e1','h1'],'av-body')}${eq}${dot('hd',7,'av-head')}</svg>`}
-function muscleSVG(ms){const on=m=>ms.includes(m)||(m==='ombros'&&ms.includes('ombrosT')&&false);const c=m=>ms.includes(m)?'mm on':'mm';
+ env=G==='floor'?'<rect class="av-floor" x="2" y="101" width="116" height="3" rx="1.5"/>':'<rect class="av-floor" x="2" y="109" width="116" height="3" rx="1.5"/>';
+ if(G==='seat'){const hy=Math.round(a.hp[1])+4;env+=`<rect class="av-eq" x="${a.hp[0]-15}" y="${hy}" width="24" height="6" rx="3"/><rect class="av-eq" x="${a.hp[0]-5}" y="${hy+6}" width="4" height="${105-hy}" rx="1"/>`}
+ if(G==='bench')env+='<rect class="av-eq" x="22" y="75" width="24" height="7" rx="3"/><rect class="av-eq" x="32" y="82" width="4" height="27" rx="1"/>';
+ if(G==='step')env+='<rect class="av-eq" x="46" y="103" width="30" height="6" rx="1.5"/>';
+ const limbs=(n,back)=>{const e='e'+n,h='h'+n,kk='k'+n,f='f'+n;return seg(['hp',kk],11,SO,back)+seg([kk,f],8.5,SK,back)+dot(f,4.6,SN,1)+seg(['nk',e],7.5,SH,back)+seg([e,h],6,SK,back)+dot(h,3.4,SK,1)};
+ let eq='';if(A.db){eq+=dot('h1',4,'var(--av-iron)',1);if(A.db===1)eq+=dot('h2',4,'var(--av-iron)',1)}if(A.plate)eq+=dot('f1',7,'var(--av-iron)',1);
+ const torso=seg(['nk','hp'],17,SH,0);
+ const neckHead=`<g>${seg(['nk','hd'],5,SK,0)}${dot('hd',7.6,SK,1)}${(()=>{const v1=a.hd,v2=b.hd;return `<path d="M${v1[0]-7.6},${v1[1]-1} a7.6,7.6 0 0 1 15.2,0 q-7.6,-4 -15.2,0z" fill="var(--av-hair)"><animateTransform attributeName="transform" type="translate" dur="${dur}" repeatCount="indefinite" values="0,0;${v2[0]-v1[0]},${v2[1]-v1[1]};0,0" keyTimes="0;.5;1" calcMode="spline" keySplines="${ks}"/></path>`})()}</g>`;
+ return `<svg class="av" viewBox="${vb}" aria-hidden="true">${env}${limbs(2,1)}${torso}${neckHead}${limbs(1,0)}${eq}</svg>`}
+function muscleSVG(ms,reg){const on=m=>ms.includes(m)||(m==='ombros'&&ms.includes('ombrosT')&&false);const c=m=>ms.includes(m)?'mm on':'mm';
  const F=`<g class="sil"><circle cx="30" cy="12" r="7"/><rect x="21" y="21" width="18" height="38" rx="7"/><rect x="13" y="24" width="7" height="30" rx="3.5"/><rect x="40" y="24" width="7" height="30" rx="3.5"/><rect x="22" y="58" width="7.5" height="48" rx="3.5"/><rect x="30.5" y="58" width="7.5" height="48" rx="3.5"/></g>
  <ellipse class="${c('ombros')}" cx="19" cy="27" rx="4.5" ry="4"/><ellipse class="${c('ombros')}" cx="41" cy="27" rx="4.5" ry="4"/><ellipse class="${c('peito')}" cx="25.5" cy="31" rx="4.5" ry="3.5"/><ellipse class="${c('peito')}" cx="34.5" cy="31" rx="4.5" ry="3.5"/><ellipse class="${c('biceps')}" cx="16.5" cy="37" rx="3" ry="5"/><ellipse class="${c('biceps')}" cx="43.5" cy="37" rx="3" ry="5"/><rect class="${c('abdomen')}" x="26" y="37" width="8" height="17" rx="3"/><ellipse class="${c('obliquos')}" cx="23.5" cy="46" rx="1.8" ry="6"/><ellipse class="${c('obliquos')}" cx="36.5" cy="46" rx="1.8" ry="6"/><ellipse class="${c('quadriceps')}" cx="25.7" cy="72" rx="3.4" ry="10"/><ellipse class="${c('quadriceps')}" cx="34.3" cy="72" rx="3.4" ry="10"/><ellipse class="${c('adutores')}" cx="30" cy="66" rx="1.6" ry="5"/>`;
  const B=`<g class="sil"><circle cx="90" cy="12" r="7"/><rect x="81" y="21" width="18" height="38" rx="7"/><rect x="73" y="24" width="7" height="30" rx="3.5"/><rect x="100" y="24" width="7" height="30" rx="3.5"/><rect x="82" y="58" width="7.5" height="48" rx="3.5"/><rect x="90.5" y="58" width="7.5" height="48" rx="3.5"/></g>
  <ellipse class="${c('ombrosT')=='mm on'||ms.includes('ombros')?'mm on':'mm'}" cx="79" cy="27" rx="4.5" ry="4"/><ellipse class="${ms.includes('ombrosT')||ms.includes('ombros')?'mm on':'mm'}" cx="101" cy="27" rx="4.5" ry="4"/><ellipse class="${c('costas')}" cx="90" cy="36" rx="8.5" ry="8"/><ellipse class="${c('triceps')}" cx="76.5" cy="37" rx="3" ry="5"/><ellipse class="${c('triceps')}" cx="103.5" cy="37" rx="3" ry="5"/><rect class="${c('lombar')}" x="86" y="46" width="8" height="8" rx="3"/><ellipse class="${c('gluteos')}" cx="85.8" cy="62" rx="4.5" ry="5"/><ellipse class="${c('gluteos')}" cx="94.2" cy="62" rx="4.5" ry="5"/><ellipse class="${c('posterior')}" cx="85.8" cy="76" rx="3.4" ry="8.5"/><ellipse class="${c('posterior')}" cx="94.2" cy="76" rx="3.4" ry="8.5"/><ellipse class="${c('panturrilha')}" cx="85.8" cy="94" rx="2.8" ry="6.5"/><ellipse class="${c('panturrilha')}" cx="94.2" cy="94" rx="2.8" ry="6.5"/>`;
- return `<svg class="mmap" viewBox="0 0 120 110" aria-hidden="true">${F}${B}<text x="30" y="109.5" class="mt">frente</text><text x="90" y="109.5" class="mt">costas</text></svg>`}
-function exFig(id){const f=EXFIG[id];if(!f)return '';return `<div class="exfig"><div class="exfig-av">${avatarSVG(f[0])}</div><div class="exfig-mm">${muscleSVG(f[1])}<div class="mtags">${f[1].map(m=>`<span class="tag s">${MNAME[m]}</span>`).join('')}</div></div></div>`}
+ const vb=reg==='up'?'4 0 112 64':reg==='low'?'4 50 112 60':'0 0 120 110';const ly=reg==='up'?63:109.5;
+ return `<svg class="mmap" viewBox="${vb}" aria-hidden="true">${F}${B}<text x="30" y="${ly}" class="mt">frente</text><text x="90" y="${ly}" class="mt">costas</text></svg>`}
+function exFig(id){const f=EXFIG[id];if(!f)return '';const rg=regionOf(f[1]);return `<div class="exfig"><div class="exfig-av">${avatarSVG(f[0],rg)}</div><div class="exfig-mm">${muscleSVG(f[1],rg)}<div class="mtags">${f[1].map(m=>`<span class="tag s">${MNAME[m]}</span>`).join('')}</div></div></div>`}
 function weekKeys(k){const d=parse(k),o=(d.getDay()+6)%7;const m=addDays(k,-o);return [0,1,2,3,4,5,6].map(i=>addDays(m,i))}
 function redMeatCard(p){if(!p.redMeat)return '';const d=D(),n=weekKeys(sel).filter(k=>S.days[k]&&S.days[k].carne).length,mx=p.redMeat.max;
  const over=n>mx;return `<div class="card ${over?'warn':''}"><h3>Carne vermelha na semana<span class="muted">${n}/${mx}</span></h3>
@@ -585,7 +593,7 @@ function rMais(){
  <div class="card"><h3>Backup</h3><div class="muted">Último backup: ${S.lastBackup?brD(S.lastBackup):'nunca'}</div>
  <div class="row" style="margin-top:10px"><button class="btn p" onclick="exp()">Exportar JSON</button><button class="btn" onclick="$('#imp').click()">Importar</button><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="imp(this.files[0])"></div>
  <button class="btn sm d" style="margin-top:12px" onclick="if(confirm('Apagar TODOS os dados?')&&confirm('Tem certeza? Não dá para desfazer.')){S=def();save();render()}">Apagar tudo</button></div>
- <div class="muted" style="text-align:center;margin:8px 0">D.fit v8</div>`;
+ <div class="muted" style="text-align:center;margin:8px 0">D.fit v8.2</div>`;
 }
 function setPhase(n){if(n===1&&!S.starts[1]){const v=prompt('Data de início da Fase 1 (AAAA-MM-DD):',dk());if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('Defina a data de início');return}S.starts[1]=v}S.phase=n;save();render()}
 function askNotif(){try{if(!('Notification' in window)){toast('Notificações não suportadas aqui');return}Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações permitidas':'Permissão negada'))}catch(e){toast('Não foi possível')}}
