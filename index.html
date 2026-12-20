@@ -176,7 +176,7 @@ nav button[aria-current="true"] .ico{background:var(--ac-soft);color:var(--ac)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--line2);font-size:13px;font-weight:600;color:var(--tx2);background:var(--surf)}.chip.on{background:var(--ok-soft);border-color:transparent;color:var(--ok)}details.food{margin-top:6px;border-top:1px solid var(--line);padding-top:10px}details.food summary{font-size:13.5px;color:var(--ac);font-weight:600}details.food summary b{color:var(--tx)}
 .exfig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;background:var(--surf2);border:1px solid var(--line);border-radius:12px;padding:8px}
 .av{width:100%;height:auto;display:block;overflow:hidden}.av polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.av{--av-skin:#d9a27c;--av-hair:#2b1d14;--av-shirt:#3a6cf0;--av-shorts:#262c3a;--av-shoe:#eef0f6;--av-iron:#5b6272;--av-ol:#0d1018}.av-back{filter:brightness(.72)}.av-floor{fill:var(--tx3);opacity:.35}.av-eq{fill:var(--tx3);opacity:.55}
+.av{--av-eqc:#4a5060;--av-cable:#b9bfcc;--av-band:#ff8a3d;--av-pad:#c0392b;--av-bag:#7a4e2d;--av-skin:#d9a27c;--av-hair:#2b1d14;--av-shirt:#3a6cf0;--av-shorts:#262c3a;--av-shoe:#eef0f6;--av-iron:#5b6272;--av-ol:#0d1018}.av-back{filter:brightness(.72)}.av-floor{fill:var(--tx3);opacity:.35}.av-eq{fill:var(--tx3);opacity:.55}
 .mmap{width:100%;height:auto;display:block}.sil *{fill:var(--line2)}.mm{fill:transparent}.mm.on{fill:var(--bad);opacity:.85}.mt{font-size:7px;fill:var(--tx3);text-anchor:middle}
 .mtags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.mtags .tag{font-size:10px;padding:2px 7px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -392,6 +392,24 @@ const EXFIG={a_supino:['press',['peito','ombros','triceps']],a_puxada:['pulldown
  b_leg:['legpress',['quadriceps','gluteos','posterior']],b_ext:['ext',['quadriceps']],b_flex:['curlleg',['posterior']],b_bulg:['lunge',['quadriceps','gluteos']],b_abdut:['abduct',['gluteos']],b_sumo:['sumo',['gluteos','adutores','quadriceps']],b_pant:['calf',['panturrilha']],b_infra:['infra',['abdomen']],
  c_flexao:['pushup',['peito','ombros','triceps']],c_puxada:['pulldown',['costas','biceps']],c_remada:['row',['costas','biceps','ombrosT']],c_lateral:['lateral',['ombros']],c_rosca:['curl',['biceps']],
  c_agacha:['squat',['quadriceps','gluteos']],c_afundo:['lunge',['quadriceps','gluteos']],c_ponte:['bridge',['posterior','gluteos','lombar']],c_bulg:['lunge',['quadriceps','gluteos']],c_abd:['abdstand',['gluteos']],c_sumo:['sumo',['gluteos','adutores','quadriceps']],c_pant:['calf',['panturrilha']]};
+const EQ={
+ a_supino:[{t:'rect',x:26,y:28,w:9,h:81,c:'eq',back:1},{t:'line',a:[32,40],b:'h1',w:4.5,c:'iron',back:1},{t:'dot',b:'h1',r:3.6,c:'iron'}],
+ a_puxada:[{t:'rect',x:58,y:0,w:20,h:5,c:'eq',back:1},{t:'line',a:[68,4],b:'h1',w:1.6,c:'cable',back:1},{t:'bar',b:'h1',w:22,c:'iron'}],
+ a_remada:[{t:'rect',x:108,y:52,w:8,h:57,c:'eq',back:1},{t:'line',a:[110,64],b:'h1',w:1.6,c:'cable',back:1},{t:'dot',b:'h1',r:3.4,c:'iron'}],
+ b_leg:[{t:'line',a:[40,106],b:[110,46],w:3,c:'eq',back:1},{t:'line',a:[50,104],b:[116,52],w:3,c:'eq',back:1},{t:'plate',b:'f1',c:'iron'}],
+ b_ext:[{t:'line',a:'k1',b:'f1',w:3,c:'iron',back:1,off:5},{t:'dot',b:'f1',r:4.6,c:'pad',dy:-3}],
+ b_flex:[{t:'rect',x:12,y:96,w:84,h:5,c:'eq',back:1},{t:'rect',x:50,y:101,w:4,h:8,c:'eq',back:1},{t:'dot',b:'f1',r:4.6,c:'pad',dy:-4}],
+ b_bulg:[{t:'dot',b:'h1',r:3.6,c:'iron'},{t:'dot',b:'h2',r:3.6,c:'iron'}],
+ b_abdut:[{t:'dot',b:'k1',r:4.2,c:'pad',dx:-4},{t:'dot',b:'k2',r:4.2,c:'pad',dx:4}],
+ b_pant:[{t:'dot',b:'h1',r:3.4,c:'iron'}],
+ c_puxada:[{t:'rect',x:62,y:0,w:14,h:4,c:'eq',back:1},{t:'line',a:[69,3],b:'h1',w:2.4,c:'band',back:1}],
+ c_remada:[{t:'line',a:'f1',b:'h1',w:2.4,c:'band'}],
+ c_lateral:[{t:'line',a:'f1',b:'h1',w:2.2,c:'band',back:1},{t:'line',a:'f2',b:'h2',w:2.2,c:'band',back:1}],
+ c_rosca:[{t:'line',a:'f1',b:'h1',w:2.4,c:'band',back:1}],
+ c_abd:[{t:'line',a:'f1',b:'f2',w:2.6,c:'band'}],
+ c_sumo:[{t:'bag',b:'h1'}]
+};
+const NODB=['c_lateral','c_rosca','c_sumo'];
 const MNAME={peito:'Peito',ombros:'Ombros',ombrosT:'Ombro posterior',triceps:'Tríceps',biceps:'Bíceps',costas:'Costas',abdomen:'Abdômen',obliquos:'Oblíquos',quadriceps:'Quadríceps',posterior:'Posterior de coxa',gluteos:'Glúteos',adutores:'Parte interna da coxa',panturrilha:'Panturrilha',lombar:'Lombar'};
 const CASA={a_supino:{id:'c_flexao',n:'Flexão de braço (joelhos no chão se precisar)',dica:'Mãos um pouco mais abertas que os ombros, corpo reto. Desça o peito até perto do chão e empurre.'},
  a_puxada:{id:'c_puxada',n:'Puxada com elástico',dica:'Prenda o elástico no alto da porta. Puxe com os cotovelos para baixo, até a altura do peito.'},
@@ -407,7 +425,7 @@ const CASA={a_supino:{id:'c_flexao',n:'Flexão de braço (joelhos no chão se pr
  b_pant:{id:'c_pant',n:'Panturrilha no degrau',dica:'Ponta dos pés num degrau. Suba o máximo, segure 1 s e desça alongando.'}};
 const UPPER=['peito','ombros','ombrosT','triceps','biceps','costas'],LOWER=['quadriceps','posterior','gluteos','adutores','panturrilha'];
 const regionOf=ms=>ms.every(m=>UPPER.includes(m))?'up':ms.every(m=>LOWER.includes(m))?'low':'full';
-function avatarSVG(k,reg){const A=ANIMS[k];if(!A)return '';const [a,b]=A.a,dur='2.4s',ks='.45 0 .55 1;.45 0 .55 1';
+function avatarSVG(k,reg,eqs,nodb){eqs=eqs||[];const A=ANIMS[k];if(!A)return '';const [a,b]=A.a,dur='2.4s',ks='.45 0 .55 1;.45 0 .55 1';
  let vb='0 0 120 112';if(reg&&reg!=='full'){const js=reg==='up'?['hd','nk','hp','e1','h1','e2','h2']:['hp','k1','f1','k2','f2'];const xs=[],ys=[];[a,b].forEach(p=>js.forEach(j=>{xs.push(p[j][0]);ys.push(p[j][1])}));let x0=Math.min(...xs)-14,x1=Math.max(...xs)+14,y0=Math.min(...ys)-14,y1=Math.max(...ys)+12;if(reg==='low')y1=Math.max(y1,113);const w=x1-x0,h=y1-y0,sz=Math.max(w,h*1.07);const cx=(x0+x1)/2,cy=(y0+y1)/2;vb=`${(cx-sz/2).toFixed(1)} ${(cy-sz/1.07/2).toFixed(1)} ${sz.toFixed(1)} ${(sz/1.07).toFixed(1)}`}
  const an=(attr,v1,v2)=>`<animate attributeName="${attr}" dur="${dur}" repeatCount="indefinite" values="${v1};${v2};${v1}" keyTimes="0;.5;1" calcMode="spline" keySplines="${ks}"/>`;
  const pts=(p,js)=>js.map(j=>p[j].join(',')).join(' ');
@@ -420,10 +438,21 @@ function avatarSVG(k,reg){const A=ANIMS[k];if(!A)return '';const [a,b]=A.a,dur='
  if(G==='bench')env+='<rect class="av-eq" x="22" y="75" width="24" height="7" rx="3"/><rect class="av-eq" x="32" y="82" width="4" height="27" rx="1"/>';
  if(G==='step')env+='<rect class="av-eq" x="46" y="103" width="30" height="6" rx="1.5"/>';
  const limbs=(n,back)=>{const e='e'+n,h='h'+n,kk='k'+n,f='f'+n;return seg(['hp',kk],11,SO,back)+seg([kk,f],8.5,SK,back)+dot(f,4.6,SN,1)+seg(['nk',e],7.5,SH,back)+seg([e,h],6,SK,back)+dot(h,3.4,SK,1)};
- let eq='';if(A.db){eq+=dot('h1',4,'var(--av-iron)',1);if(A.db===1)eq+=dot('h2',4,'var(--av-iron)',1)}if(A.plate)eq+=dot('f1',7,'var(--av-iron)',1);
+ let eq='';if(A.db&&!nodb){eq+=dot('h1',4,'var(--av-iron)',1);if(A.db===1)eq+=dot('h2',4,'var(--av-iron)',1)}if(A.plate&&!eqs.length)eq+=dot('f1',7,'var(--av-iron)',1);
+ const CC={eq:'var(--av-eqc)',iron:'var(--av-iron)',cable:'var(--av-cable)',band:'var(--av-band)',pad:'var(--av-pad)'};
+ const at=(p,v,o)=>{const q=typeof v==='string'?p[v]:v;return [q[0]+((o&&o.dx)||0),q[1]+((o&&o.dy)||0)]};
+ let eqB='',eqF='';eqs.forEach(o=>{const col=CC[o.c]||o.c;let out='';
+  if(o.t==='rect')out=`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" rx="2" fill="${col}"/>`;
+  else if(o.t==='line'){const off=o.off||0;const v=p=>{const A1=at(p,o.a),B1=at(p,o.b);return `${A1[0]},${A1[1]+off} ${B1[0]},${B1[1]+off}`};out=`<polyline points="${v(a)}" stroke="${col}" stroke-width="${o.w}" stroke-linecap="round">${an('points',v(a),v(b))}</polyline>`}
+  else if(o.t==='dot'){const A1=at(a,o.b,o),B1=at(b,o.b,o);out=`<circle r="${o.r}" cx="${A1[0]}" cy="${A1[1]}" fill="${col}" stroke="var(--av-ol)" stroke-width="1.2">${an('cx',A1[0],B1[0])}${an('cy',A1[1],B1[1])}</circle>`}
+  else if(o.t==='bar'){const v=p=>{const q=at(p,o.b);return `${q[0]-o.w/2},${q[1]} ${q[0]+o.w/2},${q[1]}`};out=`<polyline points="${v(a)}" stroke="var(--av-ol)" stroke-width="5.5" stroke-linecap="round">${an('points',v(a),v(b))}</polyline><polyline points="${v(a)}" stroke="${col}" stroke-width="3.5" stroke-linecap="round">${an('points',v(a),v(b))}</polyline>`}
+  else if(o.t==='plate'){const v=p=>{const q=at(p,o.b);return `${q[0]+5},${q[1]-9} ${q[0]+9},${q[1]+7}`};out=`<polyline points="${v(a)}" stroke="var(--av-ol)" stroke-width="7" stroke-linecap="round">${an('points',v(a),v(b))}</polyline><polyline points="${v(a)}" stroke="${col}" stroke-width="5" stroke-linecap="round">${an('points',v(a),v(b))}</polyline>`}
+  else if(o.t==='bag'){const A1=at(a,o.b),B1=at(b,o.b);out=`<rect x="-7" y="-2" width="14" height="13" rx="3" fill="var(--av-bag)" stroke="var(--av-ol)" stroke-width="1.2"><animateTransform attributeName="transform" type="translate" dur="${dur}" repeatCount="indefinite" values="${A1[0]},${A1[1]};${B1[0]},${B1[1]};${A1[0]},${A1[1]}" keyTimes="0;.5;1" calcMode="spline" keySplines="${ks}"/></rect>`}
+  if(o.back)eqB+=out;else eqF+=out});
+ eq+=eqF;
  const torso=seg(['nk','hp'],17,SH,0);
  const neckHead=`<g>${seg(['nk','hd'],5,SK,0)}${dot('hd',7.6,SK,1)}${(()=>{const v1=a.hd,v2=b.hd;return `<path d="M${v1[0]-7.6},${v1[1]-1} a7.6,7.6 0 0 1 15.2,0 q-7.6,-4 -15.2,0z" fill="var(--av-hair)"><animateTransform attributeName="transform" type="translate" dur="${dur}" repeatCount="indefinite" values="0,0;${v2[0]-v1[0]},${v2[1]-v1[1]};0,0" keyTimes="0;.5;1" calcMode="spline" keySplines="${ks}"/></path>`})()}</g>`;
- return `<svg class="av" viewBox="${vb}" aria-hidden="true">${env}${limbs(2,1)}${torso}${neckHead}${limbs(1,0)}${eq}</svg>`}
+ return `<svg class="av" viewBox="${vb}" aria-hidden="true">${env}${eqB}${limbs(2,1)}${torso}${neckHead}${limbs(1,0)}${eq}</svg>`}
 function muscleSVG(ms,reg){const on=m=>ms.includes(m)||(m==='ombros'&&ms.includes('ombrosT')&&false);const c=m=>ms.includes(m)?'mm on':'mm';
  const F=`<g class="sil"><circle cx="30" cy="12" r="7"/><rect x="21" y="21" width="18" height="38" rx="7"/><rect x="13" y="24" width="7" height="30" rx="3.5"/><rect x="40" y="24" width="7" height="30" rx="3.5"/><rect x="22" y="58" width="7.5" height="48" rx="3.5"/><rect x="30.5" y="58" width="7.5" height="48" rx="3.5"/></g>
  <ellipse class="${c('ombros')}" cx="19" cy="27" rx="4.5" ry="4"/><ellipse class="${c('ombros')}" cx="41" cy="27" rx="4.5" ry="4"/><ellipse class="${c('peito')}" cx="25.5" cy="31" rx="4.5" ry="3.5"/><ellipse class="${c('peito')}" cx="34.5" cy="31" rx="4.5" ry="3.5"/><ellipse class="${c('biceps')}" cx="16.5" cy="37" rx="3" ry="5"/><ellipse class="${c('biceps')}" cx="43.5" cy="37" rx="3" ry="5"/><rect class="${c('abdomen')}" x="26" y="37" width="8" height="17" rx="3"/><ellipse class="${c('obliquos')}" cx="23.5" cy="46" rx="1.8" ry="6"/><ellipse class="${c('obliquos')}" cx="36.5" cy="46" rx="1.8" ry="6"/><ellipse class="${c('quadriceps')}" cx="25.7" cy="72" rx="3.4" ry="10"/><ellipse class="${c('quadriceps')}" cx="34.3" cy="72" rx="3.4" ry="10"/><ellipse class="${c('adutores')}" cx="30" cy="66" rx="1.6" ry="5"/>`;
@@ -431,7 +460,7 @@ function muscleSVG(ms,reg){const on=m=>ms.includes(m)||(m==='ombros'&&ms.include
  <ellipse class="${c('ombrosT')=='mm on'||ms.includes('ombros')?'mm on':'mm'}" cx="79" cy="27" rx="4.5" ry="4"/><ellipse class="${ms.includes('ombrosT')||ms.includes('ombros')?'mm on':'mm'}" cx="101" cy="27" rx="4.5" ry="4"/><ellipse class="${c('costas')}" cx="90" cy="36" rx="8.5" ry="8"/><ellipse class="${c('triceps')}" cx="76.5" cy="37" rx="3" ry="5"/><ellipse class="${c('triceps')}" cx="103.5" cy="37" rx="3" ry="5"/><rect class="${c('lombar')}" x="86" y="46" width="8" height="8" rx="3"/><ellipse class="${c('gluteos')}" cx="85.8" cy="62" rx="4.5" ry="5"/><ellipse class="${c('gluteos')}" cx="94.2" cy="62" rx="4.5" ry="5"/><ellipse class="${c('posterior')}" cx="85.8" cy="76" rx="3.4" ry="8.5"/><ellipse class="${c('posterior')}" cx="94.2" cy="76" rx="3.4" ry="8.5"/><ellipse class="${c('panturrilha')}" cx="85.8" cy="94" rx="2.8" ry="6.5"/><ellipse class="${c('panturrilha')}" cx="94.2" cy="94" rx="2.8" ry="6.5"/>`;
  const vb=reg==='up'?'4 0 112 64':reg==='low'?'4 50 112 60':'0 0 120 110';const ly=reg==='up'?63:109.5;
  return `<svg class="mmap" viewBox="${vb}" aria-hidden="true">${F}${B}<text x="30" y="${ly}" class="mt">frente</text><text x="90" y="${ly}" class="mt">costas</text></svg>`}
-function exFig(id){const f=EXFIG[id];if(!f)return '';const rg=regionOf(f[1]);return `<div class="exfig"><div class="exfig-av">${avatarSVG(f[0],rg)}</div><div class="exfig-mm">${muscleSVG(f[1],rg)}<div class="mtags">${f[1].map(m=>`<span class="tag s">${MNAME[m]}</span>`).join('')}</div></div></div>`}
+function exFig(id){const f=EXFIG[id];if(!f)return '';const rg=regionOf(f[1]);return `<div class="exfig"><div class="exfig-av">${avatarSVG(f[0],rg,EQ[id],NODB.includes(id))}</div><div class="exfig-mm">${muscleSVG(f[1],rg)}<div class="mtags">${f[1].map(m=>`<span class="tag s">${MNAME[m]}</span>`).join('')}</div></div></div>`}
 function weekKeys(k){const d=parse(k),o=(d.getDay()+6)%7;const m=addDays(k,-o);return [0,1,2,3,4,5,6].map(i=>addDays(m,i))}
 function redMeatCard(p){if(!p.redMeat)return '';const d=D(),n=weekKeys(sel).filter(k=>S.days[k]&&S.days[k].carne).length,mx=p.redMeat.max;
  const over=n>mx;return `<div class="card ${over?'warn':''}"><h3>Carne vermelha na semana<span class="muted">${n}/${mx}</span></h3>
@@ -593,7 +622,7 @@ function rMais(){
  <div class="card"><h3>Backup</h3><div class="muted">Último backup: ${S.lastBackup?brD(S.lastBackup):'nunca'}</div>
  <div class="row" style="margin-top:10px"><button class="btn p" onclick="exp()">Exportar JSON</button><button class="btn" onclick="$('#imp').click()">Importar</button><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="imp(this.files[0])"></div>
  <button class="btn sm d" style="margin-top:12px" onclick="if(confirm('Apagar TODOS os dados?')&&confirm('Tem certeza? Não dá para desfazer.')){S=def();save();render()}">Apagar tudo</button></div>
- <div class="muted" style="text-align:center;margin:8px 0">D.fit v8.2</div>`;
+ <div class="muted" style="text-align:center;margin:8px 0">D.fit v8.3</div>`;
 }
 function setPhase(n){if(n===1&&!S.starts[1]){const v=prompt('Data de início da Fase 1 (AAAA-MM-DD):',dk());if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('Defina a data de início');return}S.starts[1]=v}S.phase=n;save();render()}
 function askNotif(){try{if(!('Notification' in window)){toast('Notificações não suportadas aqui');return}Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações permitidas':'Permissão negada'))}catch(e){toast('Não foi possível')}}
