@@ -179,6 +179,8 @@ nav button[aria-current="true"] .ico{background:var(--ac-soft);color:var(--ac)}
 .av{--av-eqc:#4a5060;--av-cable:#b9bfcc;--av-band:#ff8a3d;--av-pad:#c0392b;--av-bag:#7a4e2d;--av-skin:#d9a27c;--av-hair:#2b1d14;--av-shirt:#3a6cf0;--av-shorts:#262c3a;--av-shoe:#eef0f6;--av-iron:#5b6272;--av-ol:#0d1018}.av-back{filter:brightness(.72)}.av-floor{fill:var(--tx3);opacity:.35}.av-eq{fill:var(--tx3);opacity:.55}
 .mmap{width:100%;height:auto;display:block}.sil *{fill:var(--line2)}.mm{fill:transparent}.mm.on{fill:var(--bad);opacity:.85}.mt{font-size:7px;fill:var(--tx3);text-anchor:middle}
 .mtags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.mtags .tag{font-size:10px;padding:2px 7px}
+.exph{position:relative;margin-top:10px;border-radius:12px;overflow:hidden;aspect-ratio:3/2;background:var(--surf2)}.exph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.exph img.b{animation:exph 2.6s ease-in-out infinite}@keyframes exph{0%,35%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
+.exph+.exfig .mmap{max-width:260px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -390,7 +392,7 @@ const ANIMS={
 };
 const EXFIG={a_supino:['press',['peito','ombros','triceps']],a_puxada:['pulldown',['costas','biceps']],a_remada:['row',['costas','biceps','ombrosT']],a_lateral:['lateral',['ombros']],a_rosca:['curl',['biceps']],a_prancha:['plank',['abdomen','obliquos','ombros']],
  b_leg:['legpress',['quadriceps','gluteos','posterior']],b_ext:['ext',['quadriceps']],b_flex:['curlleg',['posterior']],b_bulg:['lunge',['quadriceps','gluteos']],b_abdut:['abduct',['gluteos']],b_sumo:['sumo',['gluteos','adutores','quadriceps']],b_pant:['calf',['panturrilha']],b_infra:['infra',['abdomen']],
- c_flexao:['pushup',['peito','ombros','triceps']],c_puxada:['pulldown',['costas','biceps']],c_remada:['row',['costas','biceps','ombrosT']],c_lateral:['lateral',['ombros']],c_rosca:['curl',['biceps']],
+ c_flexao:['pushup',['peito','ombros','triceps']],c_puxada:['pulldown',['costas','ombrosT']],c_remada:['row',['costas','biceps','ombrosT']],c_lateral:['lateral',['ombros']],c_rosca:['curl',['biceps']],
  c_agacha:['squat',['quadriceps','gluteos']],c_afundo:['lunge',['quadriceps','gluteos']],c_ponte:['bridge',['posterior','gluteos','lombar']],c_bulg:['lunge',['quadriceps','gluteos']],c_abd:['abdstand',['gluteos']],c_sumo:['sumo',['gluteos','adutores','quadriceps']],c_pant:['calf',['panturrilha']]};
 const EQ={
  a_supino:[{t:'rect',x:26,y:28,w:9,h:81,c:'eq',back:1},{t:'line',a:[32,40],b:'h1',w:4.5,c:'iron',back:1},{t:'dot',b:'h1',r:3.6,c:'iron'}],
@@ -409,10 +411,13 @@ const EQ={
  c_abd:[{t:'line',a:'f1',b:'f2',w:2.6,c:'band'}],
  c_sumo:[{t:'bag',b:'h1'}]
 };
+const PHOTO={a_supino:'Machine_Bench_Press',a_puxada:'Wide-Grip_Lat_Pulldown',a_remada:'Seated_Cable_Rows',a_lateral:'Side_Lateral_Raise',a_rosca:'Dumbbell_Bicep_Curl',a_prancha:'Plank',
+ b_leg:'Leg_Press',b_ext:'Leg_Extensions',b_flex:'Lying_Leg_Curls',b_bulg:'Split_Squat_with_Dumbbells',b_abdut:'Thigh_Abductor',b_sumo:'Plie_Dumbbell_Squat',b_pant:'Standing_Calf_Raises',b_infra:'Flat_Bench_Lying_Leg_Raise',
+ c_flexao:'Pushups',c_puxada:'Band_Pull_Apart',c_remada:'Seated_Cable_Rows',c_lateral:'Lateral_Raise_-_With_Bands',c_rosca:'Dumbbell_Bicep_Curl',c_agacha:'Bodyweight_Squat',c_afundo:'Bodyweight_Walking_Lunge',c_ponte:'Butt_Lift_Bridge',c_bulg:'Split_Squats',c_abd:'Monster_Walk',c_sumo:'Plie_Dumbbell_Squat',c_pant:'Standing_Calf_Raises'};
 const NODB=['c_lateral','c_rosca','c_sumo'];
 const MNAME={peito:'Peito',ombros:'Ombros',ombrosT:'Ombro posterior',triceps:'Tríceps',biceps:'Bíceps',costas:'Costas',abdomen:'Abdômen',obliquos:'Oblíquos',quadriceps:'Quadríceps',posterior:'Posterior de coxa',gluteos:'Glúteos',adutores:'Parte interna da coxa',panturrilha:'Panturrilha',lombar:'Lombar'};
 const CASA={a_supino:{id:'c_flexao',n:'Flexão de braço (joelhos no chão se precisar)',dica:'Mãos um pouco mais abertas que os ombros, corpo reto. Desça o peito até perto do chão e empurre.'},
- a_puxada:{id:'c_puxada',n:'Puxada com elástico',dica:'Prenda o elástico no alto da porta. Puxe com os cotovelos para baixo, até a altura do peito.'},
+ a_puxada:{id:'c_puxada',n:'Abertura com elástico',dica:'Segure o elástico com os braços esticados à frente, na altura do peito. Abra os braços juntando as escápulas e volte devagar.'},
  a_remada:{id:'c_remada',n:'Remada com elástico',dica:'Sentado, elástico nos pés. Puxe os cotovelos para trás juntando as escápulas.'},
  a_lateral:{id:'c_lateral',n:'Elevação lateral com elástico',dica:'Pise no elástico e suba os braços até a linha dos ombros.'},
  a_rosca:{id:'c_rosca',n:'Rosca com elástico',dica:'Pise no elástico, cotovelos colados no corpo, suba e desça devagar.'},
@@ -420,7 +425,7 @@ const CASA={a_supino:{id:'c_flexao',n:'Flexão de braço (joelhos no chão se pr
  b_ext:{id:'c_afundo',n:'Afundo alternado',dica:'Dê um passo à frente e desça o joelho de trás em direção ao chão. Alterne as pernas.'},
  b_flex:{id:'c_ponte',n:'Ponte (elevação de quadril)',dica:'Deitado, joelhos dobrados. Suba o quadril apertando o bumbum e segure 1 s.'},
  b_bulg:{id:'c_bulg',n:'Agachamento búlgaro no sofá',reps:'10–12 cada perna',dica:'Pé de trás apoiado no sofá ou cadeira. Desça o joelho de trás em direção ao chão.'},
- b_abdut:{id:'c_abd',n:'Abdução em pé com elástico',reps:'15 cada perna',dica:'Elástico nos tornozelos. Abra uma perna para o lado sem inclinar o tronco.'},
+ b_abdut:{id:'c_abd',n:'Caminhada lateral com elástico',reps:'15 passos cada lado',dica:'Elástico nos joelhos ou tornozelos, joelhos levemente dobrados. Dê passos para o lado mantendo o elástico esticado.'},
  b_sumo:{id:'c_sumo',n:'Agachamento sumô com mochila',dica:'Pés bem afastados, segure uma mochila ou garrafão entre as pernas e desça com o tronco reto.'},
  b_pant:{id:'c_pant',n:'Panturrilha no degrau',dica:'Ponta dos pés num degrau. Suba o máximo, segure 1 s e desça alongando.'}};
 const UPPER=['peito','ombros','ombrosT','triceps','biceps','costas'],LOWER=['quadriceps','posterior','gluteos','adutores','panturrilha'];
@@ -460,7 +465,9 @@ function muscleSVG(ms,reg){const on=m=>ms.includes(m)||(m==='ombros'&&ms.include
  <ellipse class="${c('ombrosT')=='mm on'||ms.includes('ombros')?'mm on':'mm'}" cx="79" cy="27" rx="4.5" ry="4"/><ellipse class="${ms.includes('ombrosT')||ms.includes('ombros')?'mm on':'mm'}" cx="101" cy="27" rx="4.5" ry="4"/><ellipse class="${c('costas')}" cx="90" cy="36" rx="8.5" ry="8"/><ellipse class="${c('triceps')}" cx="76.5" cy="37" rx="3" ry="5"/><ellipse class="${c('triceps')}" cx="103.5" cy="37" rx="3" ry="5"/><rect class="${c('lombar')}" x="86" y="46" width="8" height="8" rx="3"/><ellipse class="${c('gluteos')}" cx="85.8" cy="62" rx="4.5" ry="5"/><ellipse class="${c('gluteos')}" cx="94.2" cy="62" rx="4.5" ry="5"/><ellipse class="${c('posterior')}" cx="85.8" cy="76" rx="3.4" ry="8.5"/><ellipse class="${c('posterior')}" cx="94.2" cy="76" rx="3.4" ry="8.5"/><ellipse class="${c('panturrilha')}" cx="85.8" cy="94" rx="2.8" ry="6.5"/><ellipse class="${c('panturrilha')}" cx="94.2" cy="94" rx="2.8" ry="6.5"/>`;
  const vb=reg==='up'?'4 0 112 64':reg==='low'?'4 50 112 60':'0 0 120 110';const ly=reg==='up'?63:109.5;
  return `<svg class="mmap" viewBox="${vb}" aria-hidden="true">${F}${B}<text x="30" y="${ly}" class="mt">frente</text><text x="90" y="${ly}" class="mt">costas</text></svg>`}
-function exFig(id){const f=EXFIG[id];if(!f)return '';const rg=regionOf(f[1]);return `<div class="exfig"><div class="exfig-av">${avatarSVG(f[0],rg,EQ[id],NODB.includes(id))}</div><div class="exfig-mm">${muscleSVG(f[1],rg)}<div class="mtags">${f[1].map(m=>`<span class="tag s">${MNAME[m]}</span>`).join('')}</div></div></div>`}
+function exFig(id){const f=EXFIG[id];if(!f)return '';const rg=regionOf(f[1]);const ph=PHOTO[id];
+ if(ph)return `<div class="exph"><img src="img/${ph}/0.jpg" alt="" loading="lazy"><img class="b" src="img/${ph}/1.jpg" alt="" loading="lazy"></div><div class="exfig"><div class="exfig-mm" style="grid-column:1/3">${muscleSVG(f[1],rg)}<div class="mtags">${f[1].map(m=>`<span class="tag s">${MNAME[m]}</span>`).join('')}</div></div></div>`;
+ return `<div class="exfig"><div class="exfig-av">${avatarSVG(f[0],rg,EQ[id],NODB.includes(id))}</div><div class="exfig-mm">${muscleSVG(f[1],rg)}<div class="mtags">${f[1].map(m=>`<span class="tag s">${MNAME[m]}</span>`).join('')}</div></div></div>`}
 function weekKeys(k){const d=parse(k),o=(d.getDay()+6)%7;const m=addDays(k,-o);return [0,1,2,3,4,5,6].map(i=>addDays(m,i))}
 function redMeatCard(p){if(!p.redMeat)return '';const d=D(),n=weekKeys(sel).filter(k=>S.days[k]&&S.days[k].carne).length,mx=p.redMeat.max;
  const over=n>mx;return `<div class="card ${over?'warn':''}"><h3>Carne vermelha na semana<span class="muted">${n}/${mx}</span></h3>
@@ -622,7 +629,7 @@ function rMais(){
  <div class="card"><h3>Backup</h3><div class="muted">Último backup: ${S.lastBackup?brD(S.lastBackup):'nunca'}</div>
  <div class="row" style="margin-top:10px"><button class="btn p" onclick="exp()">Exportar JSON</button><button class="btn" onclick="$('#imp').click()">Importar</button><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="imp(this.files[0])"></div>
  <button class="btn sm d" style="margin-top:12px" onclick="if(confirm('Apagar TODOS os dados?')&&confirm('Tem certeza? Não dá para desfazer.')){S=def();save();render()}">Apagar tudo</button></div>
- <div class="muted" style="text-align:center;margin:8px 0">D.fit v8.3</div>`;
+ <div class="muted" style="text-align:center;margin:8px 0">D.fit v9 · Fotos dos exercícios: free-exercise-db (domínio público)</div>`;
 }
 function setPhase(n){if(n===1&&!S.starts[1]){const v=prompt('Data de início da Fase 1 (AAAA-MM-DD):',dk());if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('Defina a data de início');return}S.starts[1]=v}S.phase=n;save();render()}
 function askNotif(){try{if(!('Notification' in window)){toast('Notificações não suportadas aqui');return}Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações permitidas':'Permissão negada'))}catch(e){toast('Não foi possível')}}
