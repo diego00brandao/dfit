@@ -182,6 +182,18 @@ nav button[aria-current="true"] .ico{background:var(--ac-soft);color:var(--ac)}
 .exph{position:relative;margin-top:10px;border-radius:12px;overflow:hidden;aspect-ratio:3/2;background:var(--surf2)}.exph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.exph img.b{animation:exph 2.6s ease-in-out infinite}@keyframes exph{0%,35%{opacity:0}50%,85%{opacity:1}100%{opacity:0}}
 .exph+.exfig .mmap{max-width:260px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lib-it{display:flex;gap:11px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;min-width:0}
+.lib-it img{width:62px;height:48px;object-fit:cover;border-radius:9px;flex:0 0 62px;background:#fff}
+.lib-it .nm{font-weight:700;font-size:14.5px;line-height:1.3}
+.lib-tg{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tag.w{background:var(--war-soft);color:var(--war);border-color:transparent}
+.pill.seg{display:flex;width:100%}.pill.seg button{flex:1;min-height:36px;font-size:13.5px}
+.lnk{display:block;color:var(--ac);font-weight:600;font-size:13px;margin-top:10px;padding:4px 0}
+#sheet{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:up .22s ease both}
+#sheet .in{max-width:var(--max);margin:0 auto;padding:0 16px 40px}
+.sh-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 0;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:6px}
+.sh-top .ibtn{font-size:24px;line-height:1;flex:0 0 36px}
+ol.st{margin:0;padding-left:20px}ol.st li{margin:7px 0;line-height:1.45}
 </style>
 </head>
 <body>
@@ -189,6 +201,7 @@ nav button[aria-current="true"] .ico{background:var(--ac-soft);color:var(--ac)}
 <main id="mn"></main>
 <div class="toast" id="toast" role="status"></div>
 <nav id="nv"></nav>
+<script src="lib/exercicios.js"></script>
 <script>
 /* ===== CONFIGURAÇÃO ===== */
 const KEY='m4f_diego_v1';
@@ -288,7 +301,7 @@ function def(){return{v2:1,v3:1,v4:1,v5:1,v6:1,phase:1,starts:{1:'2026-11-08',2:
  days:{},evo:[{...EVO0}],perfil:{altura:'178',pesoIni:'97.7',meta:'90'},favs:[],fired:{},walkRun:{t0:null,acc:0},lastBackup:'',
  rem:REM0()}}
 function REM0(){return [{h:'06:50',t:'Levantar',on:true},{h:'08:30',t:'Café: polivitamínico, ovos, queijo e café',on:true},{h:'10:00',t:'Beber água',on:true},{h:'12:45',t:'Antes do almoço: Cálcio/Magnésio/Potássio',on:true},{h:'13:00',t:'Almoço + Ômega 3',on:true},{h:'15:00',t:'Beber água',on:true},{h:'17:00',t:'Lanche: 2 ovos cozidos + shake (whey, creatina, prebiótico)',on:true},{h:'20:30',t:'Jantar + Ômega 3',on:true},{h:'22:30',t:'Hora de dormir',on:true}]}
-function migrate(s){const d=def();if(!s.v2){s.phase=0;s.starts={0:'2026-10-27',1:''};delete s.start;s.v2=1}if(!s.v3){s.liberado=true;s.academia='2026-11-16';s.v3=1}if(!s.v4){s.phase=1;s.starts=Object.assign({},s.starts||{},{1:'2026-11-08'});s.evo=s.evo||[];if(!s.evo.some(e=>e.d===EVO0.d))s.evo.push({...EVO0});s.perfil=s.perfil||{};if(!s.perfil.altura)s.perfil.altura='178';if(!s.perfil.pesoIni)s.perfil.pesoIni='97.7';if(!s.perfil.meta)s.perfil.meta='90';s.rem=REM0();if(s.supps){delete s.supps.ferritin;delete s.supps.minox}s.v4=1}if(!s.v5){s.starts=Object.assign({},s.starts||{},{2:'2026-11-16'});s.tirz={start:'2026-11-27',dose:'2,5 mg',dow:5,log:{}};s.rem=REM0();s.v5=1}if(!s.v6){s.starts=Object.assign({},s.starts||{},{2:'2026-11-15'});s.v6=1}return Object.assign(d,s,{supps:Object.assign(d.supps,s.supps||{}),starts:Object.assign(d.starts,s.starts||{}),tirz:Object.assign(d.tirz,s.tirz||{})})}
+function migrate(s){const d=def();if(!s.v2){s.phase=0;s.starts={0:'2026-10-27',1:''};delete s.start;s.v2=1}if(!s.v3){s.liberado=true;s.academia='2026-11-16';s.v3=1}if(!s.v4){s.phase=1;s.starts=Object.assign({},s.starts||{},{1:'2026-11-08'});s.evo=s.evo||[];if(!s.evo.some(e=>e.d===EVO0.d))s.evo.push({...EVO0});s.perfil=s.perfil||{};if(!s.perfil.altura)s.perfil.altura='178';if(!s.perfil.pesoIni)s.perfil.pesoIni='97.7';if(!s.perfil.meta)s.perfil.meta='90';s.rem=REM0();if(s.supps){delete s.supps.ferritin;delete s.supps.minox}s.v4=1}if(!s.v5){s.starts=Object.assign({},s.starts||{},{2:'2026-11-16'});s.tirz={start:'2026-11-27',dose:'2,5 mg',dow:5,log:{}};s.rem=REM0();s.v5=1}if(!s.v6){s.starts=Object.assign({},s.starts||{},{2:'2026-11-15'});s.v6=1}if(!s.v7){s.perfil=s.perfil||{};s.perfil.limites=s.perfil.limites||['quadril','joelho','ombro','lombar'];s.aval=s.aval||[];s.v7=1}return Object.assign(d,s,{supps:Object.assign(d.supps,s.supps||{}),starts:Object.assign(d.starts,s.starts||{}),tirz:Object.assign(d.tirz,s.tirz||{})})}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return migrate(s)}catch(e){}return def()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let S=load(),tab='alim',metric='peso',rest={end:null};
@@ -429,7 +442,7 @@ const MOB=[
 ];
 MOB.forEach(e=>{PHOTO[e.id]=e.ph;EXFIG[e.id]=['',e.m]});
 const NODB=['c_lateral','c_rosca','c_sumo'];
-const MNAME={peito:'Peito',ombros:'Ombros',ombrosT:'Ombro posterior',triceps:'Tríceps',biceps:'Bíceps',costas:'Costas',abdomen:'Abdômen',obliquos:'Oblíquos',quadriceps:'Quadríceps',posterior:'Posterior de coxa',gluteos:'Glúteos',adutores:'Parte interna da coxa',panturrilha:'Panturrilha',lombar:'Lombar'};
+const MNAME={peito:'Peito',ombros:'Ombros',ombrosT:'Ombro posterior',triceps:'Tríceps',biceps:'Bíceps',costas:'Costas',abdomen:'Abdômen',obliquos:'Oblíquos',quadriceps:'Quadríceps',posterior:'Posterior de coxa',gluteos:'Glúteos',adutores:'Parte interna da coxa',panturrilha:'Panturrilha',lombar:'Lombar',trapezio:'Trapézio',antebraco:'Antebraço'};
 const CASA={a_supino:{id:'c_flexao',n:'Flexão de braço (joelhos no chão se precisar)',dica:'Mãos um pouco mais abertas que os ombros, corpo reto. Desça o peito até perto do chão e empurre.'},
  a_puxada:{id:'c_puxada',n:'Abertura com elástico',dica:'Segure o elástico com os braços esticados à frente, na altura do peito. Abra os braços juntando as escápulas e volte devagar.'},
  a_remada:{id:'c_remada',n:'Remada com elástico',dica:'Sentado, elástico nos pés. Puxe os cotovelos para trás juntando as escápulas.'},
@@ -442,8 +455,52 @@ const CASA={a_supino:{id:'c_flexao',n:'Flexão de braço (joelhos no chão se pr
  b_abdut:{id:'c_abd',n:'Caminhada lateral com elástico',reps:'15 passos cada lado',dica:'Elástico nos joelhos ou tornozelos, joelhos levemente dobrados. Dê passos para o lado mantendo o elástico esticado.'},
  b_sumo:{id:'c_sumo',n:'Agachamento sumô com mochila',dica:'Pés bem afastados, segure uma mochila ou garrafão entre as pernas e desça com o tronco reto.'},
  b_pant:{id:'c_pant',n:'Panturrilha no degrau',dica:'Ponta dos pés num degrau. Suba o máximo, segure 1 s e desça alongando.'}};
-const UPPER=['peito','ombros','ombrosT','triceps','biceps','costas'],LOWER=['quadriceps','posterior','gluteos','adutores','panturrilha'];
+const UPPER=['peito','ombros','ombrosT','triceps','biceps','costas','trapezio','antebraco'],LOWER=['quadriceps','posterior','gluteos','adutores','panturrilha'];
 const regionOf=ms=>ms.every(m=>UPPER.includes(m))?'up':ms.every(m=>LOWER.includes(m))?'low':'full';
+
+/* ===== BIBLIOTECA (Etapa 1) ===== */
+const LIBA=window.DFIT_LIB||[],LIB={};
+LIBA.forEach(e=>{LIB[e.id]=e;if(!PHOTO[e.id])PHOTO[e.id]=e.ph;if(!EXFIG[e.id])EXFIG[e.id]=['',[...e.m,...e.s]]});
+const LGRP=[['todos','Todos'],['peito','Peito'],['costas','Costas'],['ombros','Ombros'],['bracos','Braços'],['abdomen','Abdômen'],['pernas','Pernas'],['gluteos','Glúteos'],['mob','Mobilidade']];
+const LIMN={quadril:'Quadril',joelho:'Joelho',ombro:'Ombro',lombar:'Lombar'},NVN=['','Iniciante','Intermediário','Avançado'],LCN={academia:'Academia',casa:'Casa',mob:'Mobilidade'};
+const lib={q:'',g:'todos',lc:'',seg:false};let libOpen=null;
+const norm=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const myLim=()=>(S.perfil&&S.perfil.limites)||[];
+const libAlert=e=>e.rs.filter(r=>myLim().includes(r));
+function libList(){const q=norm(lib.q.trim());
+ const f=LIBA.filter(e=>(lib.g==='todos'||e.g===lib.g)&&(!lib.lc||e.lc.includes(lib.lc))&&(!lib.seg||!libAlert(e).length)&&(!q||norm(e.n+' '+[...e.m,...e.s].map(m=>MNAME[m]).join(' ')+' '+e.eq.join(' ')).includes(q)));
+ if(!f.length)return '<div class="muted" style="padding:12px 0">Nenhum exercício com esses filtros.</div>';
+ return `<div class="muted" style="margin-bottom:4px">${f.length} exercício${f.length>1?'s':''}</div>`+f.map(e=>{const al=libAlert(e);return `<div class="lib-it" onclick="libShow('${e.id}')"><img src="img/${e.ph}/0.jpg" alt="" loading="lazy"><div class="grow" style="min-width:0"><div class="nm">${esc(e.n)}</div><div class="lib-tg"><span class="tag s">${MNAME[e.m[0]]}</span><span class="tag">${NVN[e.nv]}</span>${al.length?`<span class="tag w">Atenção: ${al.map(r=>LIMN[r].toLowerCase()).join(', ')}</span>`:''}</div></div></div>`}).join('')}
+function rBiblio(){const L=myLim();
+ return `<div class="card"><input id="libq" type="search" placeholder="Buscar exercício, músculo ou aparelho" value="${esc(lib.q)}" oninput="lib.q=this.value;$('#libList').innerHTML=libList()">
+ <div class="chips" style="margin-top:10px">${LGRP.map(([k,n])=>`<button class="chip ${lib.g===k?'on':''}" onclick="lib.g='${k}';render()">${n}</button>`).join('')}</div>
+ <div class="row" style="margin-top:10px;gap:8px"><div class="pill">${[['','Todos'],['academia','Academia'],['casa','Casa']].map(([k,n])=>`<button class="${lib.lc===k?'on':''}" onclick="lib.lc='${k}';render()">${n}</button>`).join('')}</div>
+ <button class="chip ${lib.seg?'on':''}" onclick="lib.seg=!lib.seg;render()">Sem alerta para mim</button></div>
+ <details class="food" style="margin-top:10px"><summary><span>Minhas limitações: <b>${L.length?L.map(r=>LIMN[r]).join(', '):'nenhuma'}</b></span></summary><div class="muted" style="margin:8px 0">Exercícios que exigem dessas regiões ganham um aviso. O personal (etapa futura) vai usar isso para montar o treino.</div><div class="chips">${Object.keys(LIMN).map(k=>`<button class="chip ${L.includes(k)?'on':''}" onclick="limTg('${k}')">${LIMN[k]}</button>`).join('')}</div></details></div>
+ <div class="card"><h3>Biblioteca<span class="muted">${LIBA.length}</span></h3><div id="libList">${libList()}</div></div>`}
+function limTg(k){S.perfil=S.perfil||{};const L=S.perfil.limites=S.perfil.limites||[];const i=L.indexOf(k);i>=0?L.splice(i,1):L.push(k);save();render()}
+function libHist(id){const out=[];Object.keys(S.days).sort().reverse().forEach(k=>{const w=S.days[k]&&S.days[k].wk&&S.days[k].wk[id];if(!w||out.length>=6)return;const ss=w.filter(x=>x&&(x.ok||x.r||x.c));if(!ss.length)return;const cs=ss.map(x=>parseFloat(String(x.c||'').replace(',','.'))).filter(n=>!isNaN(n));const rs=ss.map(x=>x.r).filter(Boolean);out.push({k,n:ss.length,c:cs.length?Math.max(...cs):null,r:rs.join(' / ')})});return out}
+function libWhere(id){const t=P().treino,o=[],DN=['dom','seg','ter','qua','qui','sex','sáb'];
+ if(t&&t.workouts)Object.entries(t.workouts).forEach(([k,W])=>{const days=Object.keys(t.byDay||{}).filter(d=>t.byDay[d]===k).map(d=>DN[d]).join(' e ');W.ex.forEach(e=>{if(e.id===id)o.push(`${W.n}${days?' ('+days+')':''}`);const c=CASA[e.id];if(c&&c.id===id)o.push(`${W.n} · Em casa`)})});
+ if(MOB.some(e=>e.id===id))o.push('Mobilidade');return o}
+function libShow(id){const e=LIB[id];if(!e)return;const first=!libOpen;libOpen=id;let el=$('#sheet');if(!el){el=document.createElement('div');el.id='sheet';document.body.appendChild(el)}
+ if(first){try{history.pushState({sheet:1},'')}catch(x){}document.body.style.overflow='hidden'}
+ const al=libAlert(e),ms=[...e.m,...e.s],H=libHist(id),wh=libWhere(id),sec=(t,a,ol)=>a&&a.length?`<div class="card"><h3>${t}</h3>${ol?'<ol class="st">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':ul(a.map(esc))}</div>`:'';
+ el.innerHTML=`<div class="in"><div class="sh-top"><button class="ibtn" aria-label="Voltar" onclick="libClose()">‹</button><div class="grow" style="min-width:0"><div class="eyebrow">${LGRP.find(g=>g[0]===e.g)[1]}</div><div class="nm" style="font-weight:800;font-size:17px">${esc(e.n)}</div></div></div>
+ <div class="exph" style="margin-top:6px"><img src="img/${e.ph}/0.jpg" alt=""><img class="b" src="img/${e.ph}/1.jpg" alt=""></div>
+ <div class="lib-tg" style="margin:10px 0 12px"><span class="tag">${NVN[e.nv]}</span>${e.lc.map(l=>`<span class="tag">${LCN[l]}</span>`).join('')}${e.eq.map(q=>`<span class="tag">${esc(q)}</span>`).join('')}</div>
+ ${al.length?`<div class="card warn"><b>Atenção para você: ${al.map(r=>LIMN[r].toLowerCase()).join(', ')}.</b><div class="muted" style="margin-top:4px;color:var(--tx2)">Este exercício exige dessa região. Comece leve e, se doer, troque por uma das alternativas abaixo.</div></div>`:''}
+ ${wh.length?`<div class="card note">No seu treino: <b>${wh.map(esc).join(' · ')}</b></div>`:''}
+ <div class="card"><h3>Músculos</h3><div class="exfig" style="grid-template-columns:1fr;margin-top:0"><div class="exfig-mm">${muscleSVG(ms,regionOf(ms))}</div></div><div class="lib-tg" style="margin-top:10px">${e.m.map(m=>`<span class="tag s">${MNAME[m]} · principal</span>`).join('')}${e.s.map(m=>`<span class="tag">${MNAME[m]}</span>`).join('')}</div></div>
+ ${sec('Como fazer',e.inst,1)}${sec('Erros comuns',e.erros)}${sec('Cuidados',e.cuid)}${sec('Variações',e.vr)}
+ ${e.alt.length?`<div class="card"><h3>Alternativas</h3><div class="chips">${e.alt.filter(a=>LIB[a]).map(a=>`<button class="chip" onclick="libShow('${a}')">${esc(LIB[a].n)}</button>`).join('')}</div></div>`:''}
+ <div class="card"><h3>Seu histórico</h3>${H.length?H.map(x=>`<div class="item" style="cursor:default"><div class="lb grow">${brD(x.k)}</div><div class="muted">${x.n} série${x.n>1?'s':''}${x.r?' · '+esc(x.r):''}</div><b>${x.c!=null?fmt(x.c)+' kg':'—'}</b></div>`).join(''):'<div class="muted">Você ainda não registrou este exercício. As séries que você marcar no treino aparecem aqui.</div>'}</div>
+ <div class="muted" style="text-align:center">Foto: free-exercise-db (domínio público)</div></div>`;
+ el.scrollTop=0}
+function libClose(){if(!libOpen)return;try{history.back()}catch(x){libHide()}}
+function libHide(){libOpen=null;const el=$('#sheet');if(el)el.remove();document.body.style.overflow=''}
+window.addEventListener('popstate',()=>{if(libOpen)libHide()});
+function trSeg(){return `<div class="pill seg" style="margin-bottom:12px"><button class="${S.trView!=='lib'?'on':''}" onclick="S.trView='hoje';save();render()">Treino do dia</button><button class="${S.trView==='lib'?'on':''}" onclick="S.trView='lib';save();render()">Biblioteca</button></div>`}
 function avatarSVG(k,reg,eqs,nodb){eqs=eqs||[];const A=ANIMS[k];if(!A)return '';const [a,b]=A.a,dur='2.4s',ks='.45 0 .55 1;.45 0 .55 1';
  let vb='0 0 120 112';if(reg&&reg!=='full'){const js=reg==='up'?['hd','nk','hp','e1','h1','e2','h2']:['hp','k1','f1','k2','f2'];const xs=[],ys=[];[a,b].forEach(p=>js.forEach(j=>{xs.push(p[j][0]);ys.push(p[j][1])}));let x0=Math.min(...xs)-14,x1=Math.max(...xs)+14,y0=Math.min(...ys)-14,y1=Math.max(...ys)+12;if(reg==='low')y1=Math.max(y1,113);const w=x1-x0,h=y1-y0,sz=Math.max(w,h*1.07);const cx=(x0+x1)/2,cy=(y0+y1)/2;vb=`${(cx-sz/2).toFixed(1)} ${(cy-sz/1.07/2).toFixed(1)} ${sz.toFixed(1)} ${(sz/1.07).toFixed(1)}`}
  const an=(attr,v1,v2)=>`<animate attributeName="${attr}" dur="${dur}" repeatCount="indefinite" values="${v1};${v2};${v1}" keyTimes="0;.5;1" calcMode="spline" keySplines="${ks}"/>`;
@@ -474,9 +531,9 @@ function avatarSVG(k,reg,eqs,nodb){eqs=eqs||[];const A=ANIMS[k];if(!A)return '';
  return `<svg class="av" viewBox="${vb}" aria-hidden="true">${env}${eqB}${limbs(2,1)}${torso}${neckHead}${limbs(1,0)}${eq}</svg>`}
 function muscleSVG(ms,reg){const on=m=>ms.includes(m)||(m==='ombros'&&ms.includes('ombrosT')&&false);const c=m=>ms.includes(m)?'mm on':'mm';
  const F=`<g class="sil"><circle cx="30" cy="12" r="7"/><rect x="21" y="21" width="18" height="38" rx="7"/><rect x="13" y="24" width="7" height="30" rx="3.5"/><rect x="40" y="24" width="7" height="30" rx="3.5"/><rect x="22" y="58" width="7.5" height="48" rx="3.5"/><rect x="30.5" y="58" width="7.5" height="48" rx="3.5"/></g>
- <ellipse class="${c('ombros')}" cx="19" cy="27" rx="4.5" ry="4"/><ellipse class="${c('ombros')}" cx="41" cy="27" rx="4.5" ry="4"/><ellipse class="${c('peito')}" cx="25.5" cy="31" rx="4.5" ry="3.5"/><ellipse class="${c('peito')}" cx="34.5" cy="31" rx="4.5" ry="3.5"/><ellipse class="${c('biceps')}" cx="16.5" cy="37" rx="3" ry="5"/><ellipse class="${c('biceps')}" cx="43.5" cy="37" rx="3" ry="5"/><rect class="${c('abdomen')}" x="26" y="37" width="8" height="17" rx="3"/><ellipse class="${c('obliquos')}" cx="23.5" cy="46" rx="1.8" ry="6"/><ellipse class="${c('obliquos')}" cx="36.5" cy="46" rx="1.8" ry="6"/><ellipse class="${c('quadriceps')}" cx="25.7" cy="72" rx="3.4" ry="10"/><ellipse class="${c('quadriceps')}" cx="34.3" cy="72" rx="3.4" ry="10"/><ellipse class="${c('adutores')}" cx="30" cy="66" rx="1.6" ry="5"/>`;
+ <ellipse class="${c('ombros')}" cx="19" cy="27" rx="4.5" ry="4"/><ellipse class="${c('ombros')}" cx="41" cy="27" rx="4.5" ry="4"/><ellipse class="${c('peito')}" cx="25.5" cy="31" rx="4.5" ry="3.5"/><ellipse class="${c('peito')}" cx="34.5" cy="31" rx="4.5" ry="3.5"/><ellipse class="${c('biceps')}" cx="16.5" cy="37" rx="3" ry="5"/><ellipse class="${c('biceps')}" cx="43.5" cy="37" rx="3" ry="5"/><rect class="${c('abdomen')}" x="26" y="37" width="8" height="17" rx="3"/><ellipse class="${c('obliquos')}" cx="23.5" cy="46" rx="1.8" ry="6"/><ellipse class="${c('obliquos')}" cx="36.5" cy="46" rx="1.8" ry="6"/><ellipse class="${c('quadriceps')}" cx="25.7" cy="72" rx="3.4" ry="10"/><ellipse class="${c('quadriceps')}" cx="34.3" cy="72" rx="3.4" ry="10"/><ellipse class="${c('adutores')}" cx="30" cy="66" rx="1.6" ry="5"/><ellipse class="${c('antebraco')}" cx="16.5" cy="48" rx="2.6" ry="5"/><ellipse class="${c('antebraco')}" cx="43.5" cy="48" rx="2.6" ry="5"/>`;
  const B=`<g class="sil"><circle cx="90" cy="12" r="7"/><rect x="81" y="21" width="18" height="38" rx="7"/><rect x="73" y="24" width="7" height="30" rx="3.5"/><rect x="100" y="24" width="7" height="30" rx="3.5"/><rect x="82" y="58" width="7.5" height="48" rx="3.5"/><rect x="90.5" y="58" width="7.5" height="48" rx="3.5"/></g>
- <ellipse class="${c('ombrosT')=='mm on'||ms.includes('ombros')?'mm on':'mm'}" cx="79" cy="27" rx="4.5" ry="4"/><ellipse class="${ms.includes('ombrosT')||ms.includes('ombros')?'mm on':'mm'}" cx="101" cy="27" rx="4.5" ry="4"/><ellipse class="${c('costas')}" cx="90" cy="36" rx="8.5" ry="8"/><ellipse class="${c('triceps')}" cx="76.5" cy="37" rx="3" ry="5"/><ellipse class="${c('triceps')}" cx="103.5" cy="37" rx="3" ry="5"/><rect class="${c('lombar')}" x="86" y="46" width="8" height="8" rx="3"/><ellipse class="${c('gluteos')}" cx="85.8" cy="62" rx="4.5" ry="5"/><ellipse class="${c('gluteos')}" cx="94.2" cy="62" rx="4.5" ry="5"/><ellipse class="${c('posterior')}" cx="85.8" cy="76" rx="3.4" ry="8.5"/><ellipse class="${c('posterior')}" cx="94.2" cy="76" rx="3.4" ry="8.5"/><ellipse class="${c('panturrilha')}" cx="85.8" cy="94" rx="2.8" ry="6.5"/><ellipse class="${c('panturrilha')}" cx="94.2" cy="94" rx="2.8" ry="6.5"/>`;
+ <ellipse class="${c('ombrosT')=='mm on'||ms.includes('ombros')?'mm on':'mm'}" cx="79" cy="27" rx="4.5" ry="4"/><ellipse class="${ms.includes('ombrosT')||ms.includes('ombros')?'mm on':'mm'}" cx="101" cy="27" rx="4.5" ry="4"/><ellipse class="${c('trapezio')}" cx="90" cy="23.5" rx="7.5" ry="3"/><ellipse class="${c('costas')}" cx="90" cy="36" rx="8.5" ry="8"/><ellipse class="${c('antebraco')}" cx="76.5" cy="48" rx="2.6" ry="5"/><ellipse class="${c('antebraco')}" cx="103.5" cy="48" rx="2.6" ry="5"/><ellipse class="${c('triceps')}" cx="76.5" cy="37" rx="3" ry="5"/><ellipse class="${c('triceps')}" cx="103.5" cy="37" rx="3" ry="5"/><rect class="${c('lombar')}" x="86" y="46" width="8" height="8" rx="3"/><ellipse class="${c('gluteos')}" cx="85.8" cy="62" rx="4.5" ry="5"/><ellipse class="${c('gluteos')}" cx="94.2" cy="62" rx="4.5" ry="5"/><ellipse class="${c('posterior')}" cx="85.8" cy="76" rx="3.4" ry="8.5"/><ellipse class="${c('posterior')}" cx="94.2" cy="76" rx="3.4" ry="8.5"/><ellipse class="${c('panturrilha')}" cx="85.8" cy="94" rx="2.8" ry="6.5"/><ellipse class="${c('panturrilha')}" cx="94.2" cy="94" rx="2.8" ry="6.5"/>`;
  const vb=reg==='up'?'4 0 112 64':reg==='low'?'4 50 112 60':'0 0 120 110';const ly=reg==='up'?63:109.5;
  return `<svg class="mmap" viewBox="${vb}" aria-hidden="true">${F}${B}<text x="30" y="${ly}" class="mt">frente</text><text x="90" y="${ly}" class="mt">costas</text></svg>`}
 function exFig(id){const f=EXFIG[id];if(!f)return '';const rg=regionOf(f[1]);const ph=PHOTO[id];
@@ -550,9 +607,10 @@ function agua(n){const d=D();d.agua=Math.max(0,d.agua+n);save();render()}
 /* ===== TREINO ===== */
 const walkSec=()=>S.walkRun.acc+(S.walkRun.t0?(Date.now()-S.walkRun.t0)/1000:0);
 function rTreino(){
+ if(S.trView==='lib')return trSeg()+rBiblio();
  const d=D(),t=P().treino,wd=parse(sel).getDay(),isDay=S.local==='mob'||t.dias.includes(wd),run=!!S.walkRun.t0,wk=walkT2();
  const W=t.workouts?t.workouts[t.byDay[wd]||d.wkSel||'A']:null,EX=S.local==='mob'?MOB:(W?W.ex:t.ex).map(e=>S.local==='casa'&&CASA[e.id]?Object.assign({},e,CASA[e.id]):e),DN=['dom','seg','ter','qua','qui','sex','sáb'];
- let h=(t.workouts?`<div class="pill" style="margin-bottom:12px"><button class="${S.local!=='casa'?'on':''}" onclick="S.local='academia';save();render()">Academia</button><button class="${S.local==='casa'?'on':''}" onclick="S.local='casa';save();render()">Em casa</button><button class="${S.local==='mob'?'on':''}" onclick="S.local='mob';save();render()">Mobilidade</button></div>${S.local==='mob'?'<div class="card note">Rotina leve, uns 15 min, todos os dias ou antes do treino. <b>Comece sempre pelo lado direito</b> e faça o mesmo número dos dois lados. Um pouco de incômodo tudo bem; se a dor piorar ou continuar no dia seguinte, tire o exercício e procure um fisioterapeuta.</div>':''}`:'')+`<div class="card"><h3>${t.walkName||'Caminhada'}<span class="muted">${wk[0]}–${wk[1]} min/dia</span></h3>
+ let h=trSeg()+(t.workouts?`<div class="pill" style="margin-bottom:12px"><button class="${S.local!=='casa'?'on':''}" onclick="S.local='academia';save();render()">Academia</button><button class="${S.local==='casa'?'on':''}" onclick="S.local='casa';save();render()">Em casa</button><button class="${S.local==='mob'?'on':''}" onclick="S.local='mob';save();render()">Mobilidade</button></div>${S.local==='mob'?'<div class="card note">Rotina leve, uns 15 min, todos os dias ou antes do treino. <b>Comece sempre pelo lado direito</b> e faça o mesmo número dos dois lados. Um pouco de incômodo tudo bem; se a dor piorar ou continuar no dia seguinte, tire o exercício e procure um fisioterapeuta.</div>':''}`:'')+`<div class="card"><h3>${t.walkName||'Caminhada'}<span class="muted">${wk[0]}–${wk[1]} min/dia</span></h3>
  <div class="timer" id="wt">${mmss(walkSec())}</div>
  <div class="row" style="justify-content:center"><button class="btn p" onclick="walkT()">${run?'Pausar':'Iniciar'}</button><button class="btn" onclick="walkSave()">Salvar</button><button class="btn sm" onclick="walkZ()">Zerar</button></div>
  <div class="row" style="margin-top:12px;flex-wrap:nowrap"><div class="grow muted">Registrado: <b style="color:var(--tx)">${d.walk} min</b></div><input type="number" inputmode="numeric" style="width:80px" placeholder="min" id="wm"><button class="btn sm" onclick="walkM()">Lançar</button></div>
@@ -561,7 +619,7 @@ function rTreino(){
  else if(isDay||d.forceWk){
   const ex=EX.map(e=>{const log=d.wk[e.id]||[];let s='';
    for(let i=0;i<e.series;i++){const L=log[i]||{};s+=`<div class="muted">${i+1}</div><input placeholder="${e.reps}" value="${esc(L.r)}" onchange="setSet('${e.id}',${i},'r',this.value)"><input placeholder="Carga" value="${esc(L.c)}" onchange="setSet('${e.id}',${i},'c',this.value)"><div class="chk ${L.ok?'on':''}" onclick="okSet('${e.id}',${i})"></div>`}
-   return `<div class="ex"><div class="row"><b class="grow">${e.n}</b><span class="tag">${e.series}× ${e.reps}</span></div><div class="muted" style="margin-top:4px">${e.dica}</div>${exFig(e.id)}<div class="sets"><div></div><div class="muted">Reps</div><div class="muted">Carga</div><div></div>${s}</div></div>`}).join('');
+   return `<div class="ex"><div class="row"><b class="grow">${e.n}</b><span class="tag">${e.series}× ${e.reps}</span></div><div class="muted" style="margin-top:4px">${e.dica}</div>${exFig(e.id)}${LIB[e.id]?`<button class="lnk" onclick="libShow('${e.id}')">Como fazer, erros e alternativas ›</button>`:''}<div class="sets"><div></div><div class="muted">Reps</div><div class="muted">Carga</div><div></div>${s}</div></div>`}).join('');
   const tot=EX.reduce((a,e)=>a+e.series,0),ok=EX.reduce((a,e)=>a+(d.wk[e.id]||[]).filter(x=>x&&x.ok).length,0);
   const sw=S.local!=='mob'&&W&&!t.byDay[wd]?`<div class="pill" style="margin-bottom:10px">${Object.keys(t.workouts).map(k=>`<button class="${(d.wkSel||'A')===k?'on':''}" onclick="D().wkSel='${k}';save();render()">Treino ${k}</button>`).join('')}</div>`:'';
   h+=`<div class="card"><h3>${S.local==='mob'?'Mobilidade e dores':W?W.n:'Musculação leve'}<span class="muted">${ok}/${tot} séries</span></h3>${sw}<div class="muted" style="margin-bottom:10px">Carga leve · descanso 60 s · marque ✓ e o descanso inicia sozinho.</div>${ex}</div>`;
@@ -643,7 +701,7 @@ function rMais(){
  <div class="card"><h3>Backup</h3><div class="muted">Último backup: ${S.lastBackup?brD(S.lastBackup):'nunca'}</div>
  <div class="row" style="margin-top:10px"><button class="btn p" onclick="exp()">Exportar JSON</button><button class="btn" onclick="$('#imp').click()">Importar</button><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="imp(this.files[0])"></div>
  <button class="btn sm d" style="margin-top:12px" onclick="if(confirm('Apagar TODOS os dados?')&&confirm('Tem certeza? Não dá para desfazer.')){S=def();save();render()}">Apagar tudo</button></div>
- <div class="muted" style="text-align:center;margin:8px 0">D.fit v9.1 · Fotos dos exercícios: free-exercise-db (domínio público)</div>`;
+ <div class="muted" style="text-align:center;margin:8px 0">D.fit v10 · Fotos dos exercícios: free-exercise-db (domínio público)</div>`;
 }
 function setPhase(n){if(n===1&&!S.starts[1]){const v=prompt('Data de início da Fase 1 (AAAA-MM-DD):',dk());if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('Defina a data de início');return}S.starts[1]=v}S.phase=n;save();render()}
 function askNotif(){try{if(!('Notification' in window)){toast('Notificações não suportadas aqui');return}Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações permitidas':'Permissão negada'))}catch(e){toast('Não foi possível')}}
