@@ -39,7 +39,7 @@ Regiões sensíveis (`quadril`, `joelho`, `ombro`, `lombar`). A biblioteca avisa
 ## Etapas
 1. Biblioteca de exercícios ✔ (v10)
 2. Perfil, objetivos e calculadora ✔ (v10.1) — Mifflin-St Jeor, Katch-McArdle, US Navy, ajuste pela tendência do peso
-3. Registro de treino completo (RIR/RPE, recordes, força estimada, cardio)
+3. Registro de treino completo ✔ (v10.2) — RIR por série, sugestão de carga (dupla progressão), recordes (Epley), flag de dor, cardio semanal
 4. Volume semanal por músculo + mapa muscular clicável
 5. Personal automático (escolha da divisão)
 6. Diário alimentar (tabela TACO, offline)
@@ -51,3 +51,6 @@ Regiões sensíveis (`quadril`, `joelho`, `ombro`, `lombar`). A biblioteca avisa
 ### `S.perfil` (v10.1)
 `sexo, nasc, altura, meta, exp (ini|int|ava), diasSem, tempo, onde, prio[], limites[], ativ, obj (emag|defi|recomp|hiper), ajuste (kcal), ajusteEm`
 Medidas (incl. `pescoco`) ficam em `S.evo`.
+
+### Dia (`S.days[AAAA-MM-DD]`, v10.2)
+`wk[id] = [{r, c, rir, ok}]` · `dor[id] = true` · `cardio = [{t, i: leve|mod|int, min}]` · `walk` (min de esteira) · `cross` (CrossFit feito)
