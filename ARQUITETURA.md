@@ -38,9 +38,16 @@ Regiões sensíveis (`quadril`, `joelho`, `ombro`, `lombar`). A biblioteca avisa
 
 ## Etapas
 1. Biblioteca de exercícios ✔ (v10)
-2. Treino adaptativo (esforço e sugestão de carga)
-3. RX postural com fotos guiadas
-4. Análise de movimento por vídeo
-5. Visualização 3D
-6. Personal trainer
-7. Painel de evolução e comparação
+2. Perfil, objetivos e calculadora ✔ (v10.1) — Mifflin-St Jeor, Katch-McArdle, US Navy, ajuste pela tendência do peso
+3. Registro de treino completo (RIR/RPE, recordes, força estimada, cardio)
+4. Volume semanal por músculo + mapa muscular clicável
+5. Personal automático (escolha da divisão)
+6. Diário alimentar (tabela TACO, offline)
+7. RX postural (MediaPipe)
+8. Análise de movimento por vídeo
+9. Visualização 3D
+10. Painel de transformação
+
+### `S.perfil` (v10.1)
+`sexo, nasc, altura, meta, exp (ini|int|ava), diasSem, tempo, onde, prio[], limites[], ativ, obj (emag|defi|recomp|hiper), ajuste (kcal), ajusteEm`
+Medidas (incl. `pescoco`) ficam em `S.evo`.
