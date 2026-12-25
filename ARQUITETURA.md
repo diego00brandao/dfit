@@ -41,7 +41,7 @@ Regiões sensíveis (`quadril`, `joelho`, `ombro`, `lombar`). A biblioteca avisa
 2. Perfil, objetivos e calculadora ✔ (v10.1) — Mifflin-St Jeor, Katch-McArdle, US Navy, ajuste pela tendência do peso
 3. Registro de treino completo ✔ (v10.2) — RIR por série, sugestão de carga (dupla progressão), recordes (Epley), flag de dor, cardio semanal
 4. Volume semanal por músculo + mapa muscular clicável ✔ (v10.3) — direta 1, secundária 0,5; faixas por objetivo/experiência/prioridade; ficha de 16 músculos
-5. Personal automático (escolha da divisão)
+5. Personal automático ✔ (v10.4) — escolhe a divisão, monta por slots, pontua (continuidade, limitações, dor, prioridade), equilibra volume e tempo; `S.plano` sobrepõe o treino da fase, `S.planoAnt` permite voltar
 6. Diário alimentar (tabela TACO, offline)
 7. RX postural (MediaPipe)
 8. Análise de movimento por vídeo
