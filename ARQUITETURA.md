@@ -45,9 +45,9 @@ Regiões sensíveis (`quadril`, `joelho`, `ombro`, `lombar`). A biblioteca avisa
 5. Personal automático ✔ (v10.4) — escolhe a divisão, monta por slots, pontua (continuidade, limitações, dor, prioridade), equilibra volume e tempo; `S.plano` sobrepõe o treino da fase, `S.planoAnt` permite voltar
 6. Diário alimentar ✔ (v10.5) — `lib/taco.js` (595 alimentos, por 100 g), medidas caseiras, alimentos do rótulo (`S.alimC`), refeições salvas (`S.refSalvas`), `day.diario=[{ref,n,gr,ref_m,kcal,p,c,g,f}]`
 7. RX postural ✔ (v10.6) — `lib/rx.js` + `vendor/mediapipe/` (tasks-vision 1.5.0, modelo full, CPU). Fotos guiadas com câmera, timer e checagem ao vivo; métricas 2D com confiança; fotos no IndexedDB com `rx`; cache `dfit-vendor-mp150` permanente no SW
-8. Análise de movimento por vídeo
-9. Visualização 3D
-10. Painel de transformação
+8. ~~Análise de movimento por vídeo~~ (descartada pelo usuário)
+9. Visualização 3D ✔ (v11) — `lib/corpo3d.js` + `vendor/three/` (three.js 0.188, MIT): boneco paramétrico pelas medidas (comparação de datas) e esqueleto dos worldLandmarks do RX (`aval.pts3`)
+10. Painel de transformação ✔ (v11) — painel na Evolução, comparação entre datas, força por grupo, e RX → personal (achados priorizam exercícios corretivos)
 
 ### `S.perfil` (v10.1)
 `sexo, nasc, altura, meta, exp (ini|int|ava), diasSem, tempo, onde, prio[], limites[], ativ, obj (emag|defi|recomp|hiper), ajuste (kcal), ajusteEm`

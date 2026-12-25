@@ -1,5 +1,5 @@
-const CACHE='dfit-v10-6',VEND='dfit-vendor-mp150';
-const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png','./lib/exercicios.js','./lib/taco.js','./lib/rx.js'];
+const CACHE='dfit-v11',VEND='dfit-vendor-mp150';
+const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png','./lib/exercicios.js','./lib/taco.js','./lib/rx.js','./lib/corpo3d.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 // o cache do MediaPipe (~24 MB) não é apagado a cada versão do app
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==VEND).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
