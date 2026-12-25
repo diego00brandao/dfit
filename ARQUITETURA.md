@@ -44,7 +44,7 @@ Regiões sensíveis (`quadril`, `joelho`, `ombro`, `lombar`). A biblioteca avisa
 4. Volume semanal por músculo + mapa muscular clicável ✔ (v10.3) — direta 1, secundária 0,5; faixas por objetivo/experiência/prioridade; ficha de 16 músculos
 5. Personal automático ✔ (v10.4) — escolhe a divisão, monta por slots, pontua (continuidade, limitações, dor, prioridade), equilibra volume e tempo; `S.plano` sobrepõe o treino da fase, `S.planoAnt` permite voltar
 6. Diário alimentar ✔ (v10.5) — `lib/taco.js` (595 alimentos, por 100 g), medidas caseiras, alimentos do rótulo (`S.alimC`), refeições salvas (`S.refSalvas`), `day.diario=[{ref,n,gr,ref_m,kcal,p,c,g,f}]`
-7. RX postural (MediaPipe)
+7. RX postural ✔ (v10.6) — `lib/rx.js` + `vendor/mediapipe/` (tasks-vision 1.5.0, modelo full, CPU). Fotos guiadas com câmera, timer e checagem ao vivo; métricas 2D com confiança; fotos no IndexedDB com `rx`; cache `dfit-vendor-mp150` permanente no SW
 8. Análise de movimento por vídeo
 9. Visualização 3D
 10. Painel de transformação

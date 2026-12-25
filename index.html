@@ -210,6 +210,12 @@ button.tag{cursor:pointer}
 .vcmp{display:grid;grid-template-columns:1fr 38px 14px 38px 50px;gap:6px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}.vcmp .muted{text-align:right}
 .vs{text-align:center;font-weight:700;border-radius:7px;padding:2px 0;font-variant-numeric:tabular-nums}.vs.low{background:var(--war-soft);color:var(--war)}.vs.ok{background:var(--ok-soft);color:var(--ok)}.vs.high{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
 .mb{margin-top:8px;font-size:13.5px;font-weight:600}.mb .bar{margin-top:4px;height:7px}
+.rxsteps{display:flex;gap:5px;overflow-x:auto;margin:4px 0 12px}.rxsteps button{flex:0 0 auto;min-height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--line2);font-size:12.5px;font-weight:600;color:var(--tx2)}.rxsteps button.on{border-color:var(--ac);color:var(--ac)}.rxsteps button.ok{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.rxcam{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:62vh;margin:0 auto}.rxcam video{width:100%;height:100%;object-fit:contain;display:block}.rxcam video.mir{transform:scaleX(-1)}
+.rxg i{position:absolute;left:8%;right:8%;border-top:2px dashed rgba(255,255,255,.55)}.rxg .h1{top:7%}.rxg .h2{top:93%}.rxg .v{left:50%;right:auto;top:4%;bottom:4%;border-top:0;border-left:2px dashed rgba(255,255,255,.35)}
+.rxcd{position:absolute;inset:0;display:grid;place-items:center;font-size:96px;font-weight:800;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6);pointer-events:none}
+.rxthumb{display:block;max-height:220px;margin:10px auto 0;border-radius:10px}.rxcv{display:block;margin:4px auto 10px;border-radius:10px}.rxr{border-top:1px solid var(--line);padding:10px 0;font-size:14px}.rxr details{border:0;padding:4px 0 0}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--ac);margin:0 auto;animation:sp 0.9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -219,6 +225,7 @@ button.tag{cursor:pointer}
 <nav id="nv"></nav>
 <script src="lib/exercicios.js"></script>
 <script src="lib/taco.js"></script>
+<script src="lib/rx.js"></script>
 <script>
 /* ===== CONFIGURAÇÃO ===== */
 const KEY='m4f_diego_v1';
@@ -514,7 +521,7 @@ function libShow(id){const e=LIB[id];if(!e)return;const el=sheetEl(id);shCur=()=
  <div class="muted" style="text-align:center">Foto: free-exercise-db (domínio público)</div></div>`;
  el.scrollTop=0}
 function libClose(){if(!libOpen)return;if(shStack.length){const f=shStack.pop();libBack=true;try{f()}finally{libBack=false}return}try{history.back()}catch(x){libHide()}}
-function libHide(){libOpen=null;shStack=[];shCur=null;const el=$('#sheet');if(el)el.remove();document.body.style.overflow=''}
+function libHide(){if(typeof rxStopCam==='function')rxStopCam();libOpen=null;shStack=[];shCur=null;const el=$('#sheet');if(el)el.remove();document.body.style.overflow=''}
 window.addEventListener('popstate',()=>{if(libOpen)libHide()});
 
 /* ===== PERFIL, OBJETIVOS E CALCULADORA (Etapa 2) ===== */
@@ -1060,7 +1067,7 @@ function rEvo(){
   <div><div class="muted">${meta?'Falta p/ meta':'IMC'}</div><b style="font-size:19px">${meta?fmt(Math.max(0,at-meta))+' kg':alt?fmt(at/((alt/100)**2)):'—'}</b></div></div>`}
  const f=MED.map(([k,n])=>`<div><label class="f">${n}${k==='peso'?'':' (cm)'}</label><input id="e_${k}" type="number" inputmode="decimal" step="0.1"></div>`).join('');
  const rows=[...ev].reverse().map(e=>`<tr><td>${brD(e.d)}</td>${MED.map(([k])=>`<td>${e[k]?fmt(e[k]):'–'}</td>`).join('')}<td><button class="btn sm d" onclick="delEvo('${e.d}')">✕</button></td></tr>`).join('');
- return `<div class="card">${st}</div>${metaCard()}${forcaCard()}
+ return `<div class="card">${st}</div>${metaCard()}${forcaCard()}${typeof rxCard==='function'?rxCard():''}
  <div class="card"><h3>Fotos · antes e depois</h3>
  <div class="grid2"><div><label class="f">Data</label><input type="date" id="fdate" value="${sel}"></div><div><label class="f">Posição</label><select id="fpose">${POSES.map(x=>`<option>${x}</option>`).join('')}</select></div></div>
  <button class="btn p" style="width:100%;margin-top:12px" onclick="$('#ffile').click()">Adicionar foto</button><input type="file" id="ffile" accept="image/*" style="display:none" onchange="addFoto(this.files[0]);this.value=''">
@@ -1103,15 +1110,15 @@ function rMais(){
  <div class="card"><h3>Backup</h3><div class="muted">Último backup: ${S.lastBackup?brD(S.lastBackup):'nunca'}</div>
  <div class="row" style="margin-top:10px"><button class="btn p" onclick="exp()">Exportar JSON</button><button class="btn" onclick="$('#imp').click()">Importar</button><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="imp(this.files[0])"></div>
  <button class="btn sm d" style="margin-top:12px" onclick="if(confirm('Apagar TODOS os dados?')&&confirm('Tem certeza? Não dá para desfazer.')){S=def();save();render()}">Apagar tudo</button></div>
- <div class="muted" style="text-align:center;margin:8px 0">D.fit v10.5 · Fotos dos exercícios: free-exercise-db (domínio público) · Alimentos: Tabela TACO (NEPA/Unicamp)</div>`;
+ <div class="muted" style="text-align:center;margin:8px 0">D.fit v10.6 · Fotos dos exercícios: free-exercise-db (domínio público) · Alimentos: Tabela TACO (NEPA/Unicamp) · Pose: MediaPipe (Google, Apache 2.0)</div>`;
 }
 function setPhase(n){if(n===1&&!S.starts[1]){const v=prompt('Data de início da Fase 1 (AAAA-MM-DD):',dk());if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('Defina a data de início');return}S.starts[1]=v}S.phase=n;save();render()}
 function askNotif(){try{if(!('Notification' in window)){toast('Notificações não suportadas aqui');return}Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações permitidas':'Permissão negada'))}catch(e){toast('Não foi possível')}}
 const b2u=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
-async function exp(){S.lastBackup=dk();save();let fotos=[];try{fotos=await Promise.all((await fotosAll()).map(async x=>({id:x.id,d:x.d,pose:x.pose,img:await b2u(x.blob)})))}catch(e){}
+async function exp(){S.lastBackup=dk();save();let fotos=[];try{fotos=await Promise.all((await fotosAll()).map(async x=>({id:x.id,d:x.d,pose:x.pose,rx:x.rx,img:await b2u(x.blob)})))}catch(e){}
  const b=new Blob([JSON.stringify(Object.assign({},S,{fotos}))],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-dfit-'+dk()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast(fotos.length?`Backup salvo com ${fotos.length} foto${fotos.length>1?'s':''}`:'Backup salvo');render()}
 function imp(f){if(!f)return;const r=new FileReader();r.onload=async()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=='object'||!o.days)throw 0;if(!confirm('Substituir os dados atuais pelo backup?'))return;const fotos=o.fotos||[];delete o.fotos;S=migrate(o);save();
- if(fotos.length){await fotoTx(st=>{st.clear();fotos.forEach(x=>{const[m,d]=x.img.split(',');const bin=atob(d),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);st.put({id:x.id,d:x.d,pose:x.pose,blob:new Blob([u],{type:m.slice(5,m.indexOf(';'))})})})})}
+ if(fotos.length){await fotoTx(st=>{st.clear();fotos.forEach(x=>{const[m,d]=x.img.split(',');const bin=atob(d),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);st.put(Object.assign({id:x.id,d:x.d,pose:x.pose,blob:new Blob([u],{type:m.slice(5,m.indexOf(';'))})},x.rx?{rx:x.rx}:{}))})})}
  render();toast(fotos.length?`Backup restaurado com ${fotos.length} foto${fotos.length>1?'s':''}`:'Backup restaurado')}catch(e){alert('Arquivo inválido')}};r.readAsText(f)}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
@@ -1133,7 +1140,7 @@ async function fotoTx(fn){const db=await idb();return new Promise((res,rej)=>{co
 async function shrink(file){const bm=await createImageBitmap(file);const sc=Math.min(1,1280/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.82))}
 async function addFoto(f){if(!f)return;try{const d=$('#fdate').value||sel,pose=$('#fpose').value,blob=await shrink(f);await fotoTx(st=>st.put({id:Date.now()+'',d,pose,blob}));cmpPose=pose;toast('Foto salva');fotoFill()}catch(e){toast('Não foi possível salvar a foto')}}
 async function delFoto(id){if(!confirm('Apagar esta foto?'))return;await fotoTx(st=>st.delete(id));fotoFill()}
-async function fotoFill(){const g=$('#fgal'),c=$('#fcmp');if(!g)return;let all=[];try{all=await fotosAll()}catch(e){}
+async function fotoFill(){const g=$('#fgal'),c=$('#fcmp');if(!g)return;let all=[];try{all=(await fotosAll()).filter(x=>!x.rx)}catch(e){}
  FURLS.forEach(u=>URL.revokeObjectURL(u));FURLS=[];const url=b=>{const u=URL.createObjectURL(b);FURLS.push(u);return u};
  document.querySelectorAll('.pill button').forEach(b=>{if(POSES.includes(b.textContent))b.classList.toggle('on',b.textContent===cmpPose)});
  const ps=all.filter(x=>x.pose===cmpPose).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.id<b.id?-1:1);
