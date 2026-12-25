@@ -209,6 +209,7 @@ ol.st{margin:0;padding-left:20px}ol.st li{margin:7px 0;line-height:1.45}
 button.tag{cursor:pointer}
 .vcmp{display:grid;grid-template-columns:1fr 38px 14px 38px 50px;gap:6px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}.vcmp .muted{text-align:right}
 .vs{text-align:center;font-weight:700;border-radius:7px;padding:2px 0;font-variant-numeric:tabular-nums}.vs.low{background:var(--war-soft);color:var(--war)}.vs.ok{background:var(--ok-soft);color:var(--ok)}.vs.high{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.mb{margin-top:8px;font-size:13.5px;font-weight:600}.mb .bar{margin-top:4px;height:7px}
 </style>
 </head>
 <body>
@@ -217,6 +218,7 @@ button.tag{cursor:pointer}
 <div class="toast" id="toast" role="status"></div>
 <nav id="nv"></nav>
 <script src="lib/exercicios.js"></script>
+<script src="lib/taco.js"></script>
 <script>
 /* ===== CONFIGURAÇÃO ===== */
 const KEY='m4f_diego_v1';
@@ -829,6 +831,75 @@ function perShow(){const el=sheetEl('personal');shCur=()=>perShow();const y=el.s
 function casaSub(e,used){used=used||new Set();if(CASA[e.id]&&!used.has(CASA[e.id].id))return Object.assign({},e,CASA[e.id]);const l=LIB[e.id];if(!l||l.lc.includes('casa'))return e;
  const ok=x=>x&&x.lc.includes('casa')&&!used.has(x.id)&&x.pd!=='mobilidade',ok2=x=>x&&x.lc.includes('casa')&&x.pd!=='mobilidade';const a=l.alt.map(x=>LIB[x]).find(ok)||LIBA.find(x=>ok(x)&&x.m[0]===l.m[0])||LIBA.find(x=>ok(x)&&x.g===l.g)||l.alt.map(x=>LIB[x]).find(ok2)||LIBA.find(x=>ok2(x)&&x.m[0]===l.m[0]);return a?Object.assign({},e,{id:a.id,n:a.n,dica:a.inst.slice(0,2).join(' ')}):e}
 function restOf(id){const t=P().treino;let r=60;t&&t.workouts&&Object.values(t.workouts).forEach(W=>W.ex.forEach(e=>{if(e.id===id&&e.rest)r=e.rest}));return r}
+
+/* ===== DIÁRIO ALIMENTAR (Etapa 6) ===== */
+const TACO=window.DFIT_TACO||{cats:[],a:[]};
+const REFS=[['cafe','Café da manhã'],['alm','Almoço'],['lan','Lanche'],['jan','Jantar'],['out','Outros']];
+const MEDIDAS=[[/^ovo, de galinha/i,'1 unidade',50],[/^arroz.*cozido/i,'1 colher de sopa cheia',25],[/^feij[aã]o.*cozido/i,'1 concha',80],[/^frango.*(grelhad|assad|cozid)/i,'1 filé',100],[/^carne, bovina.*(grelhad|assad|cozid|frit)/i,'1 bife',100],
+ [/^queijo, minas/i,'1 fatia',30],[/^queijo, mu[çc]arela/i,'1 fatia',20],[/^queijo, prato/i,'1 fatia',20],[/^p[ãa]o, trigo, franc[eê]s/i,'1 unidade',50],[/^banana/i,'1 unidade',60],[/^ma[çc][ãa]/i,'1 unidade',130],[/^leite, de vaca/i,'1 copo',200],
+ [/^azeite/i,'1 colher de sopa',8],[/^[óo]leo/i,'1 colher de sopa',8],[/^manteiga/i,'1 ponta de faca',5],[/^caf[ée], infus/i,'1 xícara',50],[/^batata.*cozid/i,'1 unidade média',130],[/^alface/i,'1 prato raso',30],[/^tomate/i,'1 unidade',100]];
+let dRef='alm',dSel=null,dQ='';
+const ckey=x=>x.ref;
+function foodById(ref){if(ref[0]==='t'){const a=TACO.a.find(x=>'t'+x[0]===ref);return a?{ref,n:a[1],cat:TACO.cats[a[2]],kcal:a[3],p:a[4],c:a[5],g:a[6],f:a[7]}:null}const c=(S.alimC||[]).find(x=>x.ref===ref);return c?Object.assign({cat:'Meus alimentos'},c):null}
+function medida(f){if(f.porc)return [f.porcN||'1 porção',f.porc];const m=MEDIDAS.find(x=>x[0].test(f.n));return m?[m[1],m[2]]:null}
+const scale=(f,g)=>({kcal:f.kcal*g/100,p:f.p*g/100,c:f.c*g/100,g:f.g*g/100,f:f.f*g/100});
+function dayTot(d){const t={kcal:0,p:0,c:0,g:0,f:0};(d.diario||[]).forEach(x=>{['kcal','p','c','g','f'].forEach(k=>t[k]+=x[k]||0)});return t}
+function foodSearch(q){q=norm(q.trim());if(!q)return [];const ws=q.split(/\s+/);const all=[...(S.alimC||[]).map(x=>Object.assign({cat:'Meus alimentos'},x)),...TACO.a.map(a=>({ref:'t'+a[0],n:a[1],cat:TACO.cats[a[2]],kcal:a[3],p:a[4],c:a[5],g:a[6],f:a[7]}))];
+ return all.filter(x=>{const t=norm(x.n);return ws.every(w=>t.includes(w))}).sort((a,b)=>{const ta=norm(a.n),tb=norm(b.n);return (tb.startsWith(ws[0])-ta.startsWith(ws[0]))||(/cru/.test(ta)-/cru/.test(tb))||ta.length-tb.length}).slice(0,40)}
+function recentes(){const seen=new Set(),out=[];Object.keys(S.days).sort().reverse().some(k=>{(S.days[k].diario||[]).slice().reverse().forEach(x=>{if(!seen.has(x.ref)){seen.add(x.ref);const f=foodById(x.ref);if(f)out.push(Object.assign({lastG:x.gr},f))}});return out.length>=12});return out.slice(0,12)}
+function macroBar(n,v,m,u){const pc=m?Math.min(100,v/m*100):0,over=m&&v>m*1.05;return `<div class="mb"><div class="row" style="justify-content:space-between"><span>${n}</span><span class="muted"><b style="color:var(--tx)">${Math.round(v)}</b>${m?' / '+Math.round(m):''} ${u}</span></div><div class="bar"><i style="width:${pc}%;${over?'background:var(--war)':''}"></i></div></div>`}
+function rDiario(){const d=D(),t=dayTot(d),c=calc(),L=d.diario||[],fase=P().carb,sv=S.refSalvas||[];
+ const meta=c.falta?null:c;
+ let h=`<div class="card"><h3>Hoje<span class="muted">${meta?'meta estimada':'sem meta'}</span></h3>
+ <div class="kpi"><div><b class="kv">${Math.round(t.kcal).toLocaleString('pt-BR')}</b><span class="muted"> kcal</span></div><div class="muted" style="text-align:right">${meta?(meta.meta-t.kcal>=0?`Restam ${kcs(meta.meta-t.kcal)} kcal`:`Passou ${kcs(t.kcal-meta.meta)} kcal`)+'<br>meta '+kcs(meta.meta):'<button class="btn sm" onclick="perfShow()">Definir meta</button>'}</div></div>
+ ${meta?`<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,t.kcal/meta.meta*100)}%;${t.kcal>meta.meta*1.05?'background:var(--war)':''}"></i></div>`:''}
+ <div style="margin-top:12px">${macroBar('Proteína',t.p,meta&&meta.prot,'g')}${macroBar('Carboidrato',t.c,meta&&meta.carb,'g')}${macroBar('Gordura',t.g,meta&&meta.gord,'g')}${macroBar('Fibra',t.f,meta&&meta.fibra,'g')}</div>
+ ${fase?`<div class="muted" style="margin-top:8px">Pela Emagrecentro (folheto da fase), o limite é de ${fase} g de carboidrato por dia.</div>`:''}</div>`;
+ REFS.forEach(([k,n])=>{const its=L.map((x,i)=>[x,i]).filter(([x])=>x.ref_m===k),tk=its.reduce((a,[x])=>a+x.kcal,0);
+  h+=`<div class="card"><h3>${n}<span class="muted">${Math.round(tk)} kcal</span></h3>${its.map(([x,i])=>`<div class="item" style="cursor:default"><div class="lb grow">${esc(x.n)}<div class="muted">${fmt(x.gr)} g · P ${fmt(x.p)} · C ${fmt(x.c)} · G ${fmt(x.g)}</div></div><b>${Math.round(x.kcal)}</b><button class="btn sm d" onclick="dDel(${i})">✕</button></div>`).join('')}
+  <div class="row" style="gap:6px;margin-top:8px"><button class="btn sm p" onclick="dAdd('${k}')">+ Alimento</button>${sv.length?`<button class="btn sm" onclick="dSavedShow('${k}')">+ Refeição salva</button>`:''}${its.length?`<button class="btn sm" onclick="dSaveMeal('${k}')">Salvar refeição</button>`:''}</div></div>`});
+ h+=rAgua();
+ h+=`<div class="muted" style="text-align:center;margin:4px 0 12px">Valores da Tabela TACO (NEPA/Unicamp) por 100 g. Rótulos e preparos variam: é uma estimativa.</div>`;
+ return h}
+function dDel(i){D().diario.splice(i,1);save();render()}
+function dAdd(k){dRef=k;dSel=null;dQ='';dSheet()}
+function dPick(ref){dSel=foodById(ref);dSheet()}
+function dSheet(){const el=sheetEl('diario');shCur=()=>dSheet();const meal=REFS.find(x=>x[0]===dRef)[1];
+ let body;
+ if(dSel){const f=dSel,md=medida(f),g0=md?md[1]:100;body=`<div class="card"><div class="eyebrow">${esc(f.cat)}</div><div class="nm" style="font-weight:800;font-size:16px;margin:2px 0 8px">${esc(f.n)}</div>
+  <div class="muted">Por 100 g: ${Math.round(f.kcal)} kcal · P ${fmt(f.p)} g · C ${fmt(f.c)} g · G ${fmt(f.g)} g · fibra ${fmt(f.f)} g</div>
+  <label class="f">Quantidade (g)</label><input id="dg" type="number" inputmode="decimal" value="${g0}" oninput="dPrev()">
+  <div class="chips" style="margin-top:8px">${md?`<button class="chip" onclick="dSetG(${md[1]})">${md[0]} (${md[1]} g)</button><button class="chip" onclick="dSetG(${md[1]*2})">2× (${md[1]*2} g)</button>`:''}${[50,100,150,200].map(g=>`<button class="chip" onclick="dSetG(${g})">${g} g</button>`).join('')}</div>
+  <div id="dprev" class="macros" style="margin-top:12px"></div>
+  <button class="btn p" style="width:100%;margin-top:12px" onclick="dConfirm()">Adicionar em ${meal}</button><button class="btn" style="width:100%;margin-top:8px" onclick="dSel=null;dSheet()">Escolher outro</button></div>`}
+ else{const rc=recentes();body=`<div class="card"><input id="dq" type="search" placeholder="Buscar alimento (ex.: frango grelhado)" value="${esc(dQ)}" oninput="dQ=this.value;$('#dres').innerHTML=dRes()"><div id="dres" style="margin-top:6px">${dRes()}</div></div>
+  ${!dQ&&rc.length?`<div class="card"><h3>Recentes</h3>${rc.map(f=>`<div class="item" onclick="dPick('${f.ref}')"><div class="lb grow">${esc(f.n)}<div class="muted">${Math.round(f.kcal)} kcal/100 g</div></div></div>`).join('')}</div>`:''}
+  <details class="card food" style="padding:15px"><summary><span>Cadastrar alimento (rótulo)</span></summary>
+  <label class="f">Nome</label><input id="cn_n" placeholder="Ex.: Whey (marca)">
+  <div class="grid2"><div><label class="f">Porção do rótulo (g)</label><input id="cn_pg" type="number" inputmode="decimal" placeholder="30"></div><div><label class="f">Nome da porção</label><input id="cn_pn" placeholder="1 dosador"></div></div>
+  <div class="grid2"><div><label class="f">Kcal na porção</label><input id="cn_k" type="number" inputmode="decimal"></div><div><label class="f">Proteína (g)</label><input id="cn_p" type="number" inputmode="decimal"></div></div>
+  <div class="grid3"><div><label class="f">Carbo (g)</label><input id="cn_c" type="number" inputmode="decimal"></div><div><label class="f">Gordura (g)</label><input id="cn_g" type="number" inputmode="decimal"></div><div><label class="f">Fibra (g)</label><input id="cn_f" type="number" inputmode="decimal"></div></div>
+  <div class="muted" style="margin-top:6px">Copie os valores da porção do rótulo. O app converte para 100 g.</div>
+  <button class="btn p" style="width:100%;margin-top:10px" onclick="dCustom()">Salvar alimento</button></details>
+  ${(S.alimC||[]).length?`<div class="card"><h3>Meus alimentos</h3>${S.alimC.map((f,i)=>`<div class="item"><div class="lb grow" onclick="dPick('${f.ref}')">${esc(f.n)}<div class="muted">${f.porc?esc(f.porcN||'porção')+' '+f.porc+' g · ':''}${Math.round(f.kcal)} kcal/100 g</div></div><button class="btn sm d" onclick="dCustomDel(${i})">✕</button></div>`).join('')}</div>`:''}`}
+ el.innerHTML=`<div class="in"><div class="sh-top"><button class="ibtn" aria-label="Voltar" onclick="${dSel?'dSel=null;dSheet()':'libClose()'}">‹</button><div class="grow"><div class="eyebrow">Diário · ${meal}</div><div class="nm" style="font-weight:800;font-size:17px">${dSel?'Quantidade':'Adicionar alimento'}</div></div></div>${body}</div>`;
+ if(dSel)dPrev();el.scrollTop=0}
+function dRes(){if(!dQ.trim())return '<div class="muted" style="padding:8px 0">Digite para buscar entre 595 alimentos da Tabela TACO e os seus.</div>';const R=foodSearch(dQ);if(!R.length)return '<div class="muted" style="padding:8px 0">Nada encontrado. Tente outra palavra ou cadastre o alimento pelo rótulo.</div>';
+ return R.map(f=>`<div class="item" onclick="dPick('${f.ref}')"><div class="lb grow">${esc(f.n)}<div class="muted">${esc(f.cat)} · ${Math.round(f.kcal)} kcal · P ${fmt(f.p)} g /100 g</div></div></div>`).join('')}
+function dSetG(g){$('#dg').value=g;dPrev()}
+function dPrev(){const g=num($('#dg').value)||0,x=scale(dSel,g);$('#dprev').innerHTML=[['kcal',Math.round(x.kcal),''],['Proteína',fmt(x.p),'g'],['Carbo',fmt(x.c),'g'],['Gordura',fmt(x.g),'g']].map(([n,v,u])=>`<div><b>${v}${u}</b><span>${n}</span></div>`).join('')}
+function dConfirm(){const g=num($('#dg').value);if(!(g>0)){toast('Informe a quantidade');return}const f=dSel,x=scale(f,g),d=D();d.diario=d.diario||[];
+ d.diario.push({ref:f.ref,n:f.n,gr:g,ref_m:dRef,kcal:Math.round(x.kcal*10)/10,p:Math.round(x.p*10)/10,c:Math.round(x.c*10)/10,g:Math.round(x.g*10)/10,f:Math.round(x.f*10)/10});save();toast('+'+Math.round(x.kcal)+' kcal');dSel=null;dQ='';libClose();render()}
+function dCustom(){const n=$('#cn_n').value.trim(),pg=num($('#cn_pg').value),k=num($('#cn_k').value);if(!n||!pg||k==null){toast('Preencha nome, porção e kcal');return}const f=pg/100,v=id=>(num($(id).value)||0)/f;
+ S.alimC=S.alimC||[];const o={ref:'c'+Date.now().toString(36),n,kcal:k/f,p:v('#cn_p'),c:v('#cn_c'),g:v('#cn_g'),f:v('#cn_f'),porc:pg,porcN:$('#cn_pn').value.trim()||'1 porção'};S.alimC.push(o);save();dPick(o.ref);toast('Alimento salvo')}
+function dCustomDel(i){if(confirm('Apagar este alimento cadastrado? O que já foi lançado no diário continua.')){S.alimC.splice(i,1);save();dSheet()}}
+function dSaveMeal(k){const its=(D().diario||[]).filter(x=>x.ref_m===k);if(!its.length)return;const n=prompt('Nome da refeição:',REFS.find(x=>x[0]===k)[1]+' padrão');if(!n)return;S.refSalvas=S.refSalvas||[];S.refSalvas.push({id:Date.now().toString(36),n,itens:its.map(x=>({ref:x.ref,n:x.n,gr:x.gr}))});save();render();toast('Refeição salva')}
+function dSavedShow(k){dRef=k;const el=sheetEl('salvas');shCur=()=>dSavedShow(k);const sv=S.refSalvas||[];
+ el.innerHTML=`<div class="in"><div class="sh-top"><button class="ibtn" aria-label="Voltar" onclick="libClose()">‹</button><div class="grow"><div class="eyebrow">Diário · ${REFS.find(x=>x[0]===k)[1]}</div><div class="nm" style="font-weight:800;font-size:17px">Refeições salvas</div></div></div>
+ ${sv.map((m,i)=>{const t=m.itens.reduce((a,x)=>{const f=foodById(x.ref);return a+(f?f.kcal*x.gr/100:0)},0);return `<div class="card"><h3>${esc(m.n)}<span class="muted">${Math.round(t)} kcal</span></h3><div class="muted">${m.itens.map(x=>esc(x.n.split(',')[0])+' '+fmt(x.gr)+' g').join(' · ')}</div><div class="row" style="gap:6px;margin-top:10px"><button class="btn sm p" onclick="dUseSaved(${i})">Adicionar</button><button class="btn sm d" onclick="dDelSaved(${i})">Apagar</button></div></div>`}).join('')||'<div class="card muted">Nenhuma refeição salva.</div>'}</div>`}
+function dUseSaved(i){const m=S.refSalvas[i],d=D();d.diario=d.diario||[];let miss=0;m.itens.forEach(x=>{const f=foodById(x.ref);if(!f){miss++;return}const v=scale(f,x.gr);d.diario.push({ref:f.ref,n:f.n,gr:x.gr,ref_m:dRef,kcal:Math.round(v.kcal*10)/10,p:Math.round(v.p*10)/10,c:Math.round(v.c*10)/10,g:Math.round(v.g*10)/10,f:Math.round(v.f*10)/10})});save();libClose();render();toast(miss?miss+' item(ns) não encontrado(s)':'Refeição adicionada')}
+function dDelSaved(i){if(confirm('Apagar esta refeição salva?')){S.refSalvas.splice(i,1);save();dSavedShow(dRef)}}
+function alSeg(){const v=S.alView||'plano';return `<div class="pill seg" style="margin-bottom:12px"><button class="${v!=='diario'?'on':''}" onclick="S.alView='plano';save();render()">Plano do dia</button><button class="${v==='diario'?'on':''}" onclick="S.alView='diario';save();render()">Diário</button></div>`}
 function trSeg(){const v=S.trView||'hoje';return `<div class="pill seg" style="margin-bottom:12px">${[['hoje','Treino do dia'],['mus','Músculos'],['lib','Biblioteca']].map(([k,n])=>`<button class="${v===k?'on':''}" onclick="S.trView='${k}';save();render()">${n}</button>`).join('')}</div>`}
 function avatarSVG(k,reg,eqs,nodb){eqs=eqs||[];const A=ANIMS[k];if(!A)return '';const [a,b]=A.a,dur='2.4s',ks='.45 0 .55 1;.45 0 .55 1';
  let vb='0 0 120 112';if(reg&&reg!=='full'){const js=reg==='up'?['hd','nk','hp','e1','h1','e2','h2']:['hp','k1','f1','k2','f2'];const xs=[],ys=[];[a,b].forEach(p=>js.forEach(j=>{xs.push(p[j][0]);ys.push(p[j][1])}));let x0=Math.min(...xs)-14,x1=Math.max(...xs)+14,y0=Math.min(...ys)-14,y1=Math.max(...ys)+12;if(reg==='low')y1=Math.max(y1,113);const w=x1-x0,h=y1-y0,sz=Math.max(w,h*1.07);const cx=(x0+x1)/2,cy=(y0+y1)/2;vb=`${(cx-sz/2).toFixed(1)} ${(cy-sz/1.07/2).toFixed(1)} ${sz.toFixed(1)} ${(sz/1.07).toFixed(1)}`}
@@ -1032,7 +1103,7 @@ function rMais(){
  <div class="card"><h3>Backup</h3><div class="muted">Último backup: ${S.lastBackup?brD(S.lastBackup):'nunca'}</div>
  <div class="row" style="margin-top:10px"><button class="btn p" onclick="exp()">Exportar JSON</button><button class="btn" onclick="$('#imp').click()">Importar</button><input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="imp(this.files[0])"></div>
  <button class="btn sm d" style="margin-top:12px" onclick="if(confirm('Apagar TODOS os dados?')&&confirm('Tem certeza? Não dá para desfazer.')){S=def();save();render()}">Apagar tudo</button></div>
- <div class="muted" style="text-align:center;margin:8px 0">D.fit v10.4 · Fotos dos exercícios: free-exercise-db (domínio público)</div>`;
+ <div class="muted" style="text-align:center;margin:8px 0">D.fit v10.5 · Fotos dos exercícios: free-exercise-db (domínio público) · Alimentos: Tabela TACO (NEPA/Unicamp)</div>`;
 }
 function setPhase(n){if(n===1&&!S.starts[1]){const v=prompt('Data de início da Fase 1 (AAAA-MM-DD):',dk());if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('Defina a data de início');return}S.starts[1]=v}S.phase=n;save();render()}
 function askNotif(){try{if(!('Notification' in window)){toast('Notificações não suportadas aqui');return}Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações permitidas':'Permissão negada'))}catch(e){toast('Não foi possível')}}
@@ -1072,7 +1143,7 @@ async function fotoFill(){const g=$('#fgal'),c=$('#fcmp');if(!g)return;let all=[
  g.innerHTML=sorted.map(x=>`<div class="fthumb"><img src="${url(x.blob)}"><div class="muted">${brD(x.d)} · ${x.pose}</div><button class="btn sm d" onclick="delFoto('${x.id}')">✕</button></div>`).join('')}
 /* ===== RENDER ===== */
 let lastTab='';
-function render(){setTimeout(()=>{if(tab==='evo')fotoFill()},0);S.phase=phaseOf(sel);header();navR();const T=TABS.find(x=>x[0]===tab);const mn=$('#mn');mn.innerHTML=`<div class="ph"><h1>${T[1]}</h1><div class="sub">${T[2]}</div></div>`+{alim:rHoje,hoje:rHoje,carbo:rCarbo,agua:rAgua,treino:rTreino,evo:rEvo,mais:rMais}[tab]();if(lastTab!==tab){mn.style.animation='none';void mn.offsetWidth;mn.style.animation='';lastTab=tab}else mn.style.animation='none'}
+function render(){setTimeout(()=>{if(tab==='evo')fotoFill()},0);S.phase=phaseOf(sel);header();navR();const T=TABS.find(x=>x[0]===tab);const mn=$('#mn');mn.innerHTML=`<div class="ph"><h1>${T[1]}</h1><div class="sub">${T[2]}</div></div>`+{alim:()=>alSeg()+(S.alView==='diario'?rDiario():rHoje()),hoje:rHoje,carbo:rCarbo,agua:rAgua,treino:rTreino,evo:rEvo,mais:rMais}[tab]();if(lastTab!==tab){mn.style.animation='none';void mn.offsetWidth;mn.style.animation='';lastTab=tab}else mn.style.animation='none'}
 setInterval(()=>{const w=$('#wt');if(w)w.textContent=mmss(walkSec());
  if(rest.end){const s=(rest.end-Date.now())/1000,r=$('#rt');if(s<=0){rest.end=null;beep();toast('Descanso acabou — próxima série!');if(r)r.textContent='00:00'}else if(r)r.textContent=mmss(Math.ceil(s))}},300);
 setInterval(checkRem,20000);

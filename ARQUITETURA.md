@@ -12,6 +12,7 @@ App pessoal, offline, sem servidor. Hospedado no GitHub Pages, instalável (PWA)
 |---|---|
 | `index.html` | App (interface, estado, telas) |
 | `lib/exercicios.js` | Módulo de dados da biblioteca (`window.DFIT_LIB`) |
+| `lib/taco.js` | Tabela TACO 4ª ed. (NEPA/Unicamp), `window.DFIT_TACO` |
 | `img/<Exercicio>/0.jpg, 1.jpg` | Fotos (free-exercise-db, domínio público) |
 | `sw.js` | Cache offline (trocar o nome do cache a cada versão) |
 | futuros: `lib/pose.js`, `vendor/mediapipe/` | RX postural e análise de vídeo, carregados só quando usados |
@@ -42,7 +43,7 @@ Regiões sensíveis (`quadril`, `joelho`, `ombro`, `lombar`). A biblioteca avisa
 3. Registro de treino completo ✔ (v10.2) — RIR por série, sugestão de carga (dupla progressão), recordes (Epley), flag de dor, cardio semanal
 4. Volume semanal por músculo + mapa muscular clicável ✔ (v10.3) — direta 1, secundária 0,5; faixas por objetivo/experiência/prioridade; ficha de 16 músculos
 5. Personal automático ✔ (v10.4) — escolhe a divisão, monta por slots, pontua (continuidade, limitações, dor, prioridade), equilibra volume e tempo; `S.plano` sobrepõe o treino da fase, `S.planoAnt` permite voltar
-6. Diário alimentar (tabela TACO, offline)
+6. Diário alimentar ✔ (v10.5) — `lib/taco.js` (595 alimentos, por 100 g), medidas caseiras, alimentos do rótulo (`S.alimC`), refeições salvas (`S.refSalvas`), `day.diario=[{ref,n,gr,ref_m,kcal,p,c,g,f}]`
 7. RX postural (MediaPipe)
 8. Análise de movimento por vídeo
 9. Visualização 3D
