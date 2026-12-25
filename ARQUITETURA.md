@@ -55,3 +55,6 @@ Medidas (incl. `pescoco`) ficam em `S.evo`.
 
 ### Dia (`S.days[AAAA-MM-DD]`, v10.2)
 `wk[id] = [{r, c, rir, ok}]` · `dor[id] = true` · `cardio = [{t, i: leve|mod|int, min}]` · `walk` (min de esteira) · `cross` (CrossFit feito)
+
+## Visual (v12)
+Tema escuro quase preto com cards grafite, azul em degradê (`--grad`, `--ac`, `--ac2`), títulos de card em caixa alta pequena, números grandes, gráficos com área em degradê. Fonte Inter local em `vendor/fonts/` (offline). Resumo do dia com anéis no topo da Alimentação (`resumoDia()`).
