@@ -40,7 +40,7 @@ Regiões sensíveis (`quadril`, `joelho`, `ombro`, `lombar`). A biblioteca avisa
 1. Biblioteca de exercícios ✔ (v10)
 2. Perfil, objetivos e calculadora ✔ (v10.1) — Mifflin-St Jeor, Katch-McArdle, US Navy, ajuste pela tendência do peso
 3. Registro de treino completo ✔ (v10.2) — RIR por série, sugestão de carga (dupla progressão), recordes (Epley), flag de dor, cardio semanal
-4. Volume semanal por músculo + mapa muscular clicável
+4. Volume semanal por músculo + mapa muscular clicável ✔ (v10.3) — direta 1, secundária 0,5; faixas por objetivo/experiência/prioridade; ficha de 16 músculos
 5. Personal automático (escolha da divisão)
 6. Diário alimentar (tabela TACO, offline)
 7. RX postural (MediaPipe)
